@@ -7,7 +7,7 @@
       "enabled": true,
       "trusted": true,
       "category": "sports",
-      "sports_only": true,
+      "sports_only": false,
       "language": "fa",
       "notes": "Specialist sports publisher RSS; live collection previously verified."
     },
@@ -34,7 +34,7 @@
       "enabled": true,
       "trusted": false,
       "category": "sports",
-      "sports_only": true,
+      "sports_only": false,
       "language": "fa",
       "notes": "Discovery aggregator only. Entries from publishers outside the explicit specialist allowlist are rejected. Parseek itself is never treated as the publisher."
     }
