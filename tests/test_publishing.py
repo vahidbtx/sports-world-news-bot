@@ -121,6 +121,7 @@ def test_successful_send_records_message_and_removes_pending(tmp_path):
     assert article.url in saved["published_urls"]
     assert saved["send_journal"][article.url]["status"] == "sent"
     assert saved["send_journal"][article.url]["telegram_message_id"] == 987
+    assert saved["published_stories"][0]["title"] == article.title
 
 
 def test_ambiguous_send_failure_is_quarantined_and_never_retried(tmp_path):
