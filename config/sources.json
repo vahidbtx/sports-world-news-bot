@@ -1,49 +1,27 @@
 {
   "sources": [
     {
-      "id": "tasnim_sports",
-      "name": "خبرگزاری تسنیم - ورزشی",
-      "feed_url": "https://www.tasnimnews.ir/fa/rss/feeds/3/0/0/0",
+      "id": "tarafdari_sports",
+      "name": "طرفداری",
+      "feed_url": "https://www.tarafdari.com/category/all/all/feed.xml",
       "enabled": true,
       "trusted": true,
       "category": "sports",
       "sports_only": false,
       "language": "fa",
-      "notes": "Dedicated sports category RSS linked from Tasnim's official RSS index and successfully fetched by GitHub Actions runner."
+      "notes": "Dedicated Persian sports media feed. This replaces all previous general-news and agency sources; validate live retrieval in GitHub Actions."
     },
     {
-      "id": "mehr_sports",
-      "name": "خبرگزاری مهر - ورزش",
-      "feed_url": "https://www.mehrnews.com/rss/tp/9",
+      "id": "khabarvarzeshi_sports",
+      "name": "خبر ورزشی",
+      "feed_url": "https://www.khabarvarzeshi.com/rss",
       "enabled": true,
       "trusted": true,
       "category": "sports",
       "sports_only": false,
       "language": "fa",
-      "notes": "Dedicated sports service RSS listed in Mehr News RSS directory and successfully fetched by GitHub Actions runner."
-    },
-    {
-      "id": "khabaronline_sports",
-      "name": "خبرآنلاین - ورزش",
-      "feed_url": "https://www.khabaronline.ir/RSS/Service/sport",
-      "enabled": true,
-      "trusted": true,
-      "category": "sports",
-      "sports_only": false,
-      "language": "fa",
-      "notes": "Dedicated sports RSS endpoint listed by current feed directory and successfully fetched by GitHub Actions runner."
-    },
-    {
-      "id": "isna_all_news",
-      "name": "خبرگزاری ایسنا - فید عمومی (موقتاً غیرفعال)",
-      "feed_url": "https://www.isna.ir/rss",
-      "enabled": false,
-      "trusted": false,
-      "category": "sports",
-      "sports_only": true,
-      "language": "fa",
-      "notes": "Mixed-category feed. Disabled until a dedicated sports RSS endpoint is verified; do not use as a primary sports source."
+      "notes": "Dedicated sports news publication RSS feed. This replaces all previous general-news and agency sources; validate live retrieval in GitHub Actions."
     }
   ],
-  "note": "Primary collection uses dedicated sports RSS feeds only. YJC is removed. Mixed-category ISNA is retained disabled pending discovery of its official sports feed. sports_only is false only for feeds explicitly dedicated to the sports service; all three dedicated sports sources are marked trusted for source-reliability scoring after successful live runner retrieval; editorial quality remains subject to scoring and review. Publishing remains disabled."
+  "note": "ONLY specialist sports publications are configured. All previous sources have been removed from active configuration, including YJC, Tasnim, Mehr, Khabar Online, and ISNA. No general-purpose news agency feed is permitted. sports_only is false because both configured publishers are sports-focused. Collection only; publishing remains disabled pending validation."
 }
