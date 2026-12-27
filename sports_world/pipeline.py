@@ -92,7 +92,12 @@ async def _publish_pending(
         if journal.get("status") in {"sent", "uncertain"}:
             diagnostics["publish_skipped"] += 1
             continue
-        if not url or url in set(state["published_urls"]):
+        fingerprint = str(record.get("fingerprint", ""))
+        if (
+            not url
+            or url in set(state["published_urls"])
+            or (fingerprint and fingerprint in set(state["published_fingerprints"]))
+        ):
             diagnostics["publish_skipped"] += 1
             continue
 
@@ -119,10 +124,12 @@ async def _publish_pending(
         except Exception as exc:
             # A timeout or transport failure can happen after Telegram accepted
             # the message. Never retry automatically: doing so can duplicate it.
+            # Never persist exception text: HTTP client exceptions may contain
+            # the Telegram request URL, which embeds the bot token.
             store.mark_uncertain(
                 state,
                 article.url,
-                f"{type(exc).__name__}: {exc}"[:300],
+                f"{type(exc).__name__}: Telegram send outcome requires manual reconciliation",
             )
             diagnostics["publish_uncertain"] += 1
             diagnostics["publishing"] = "stopped_after_uncertain_send"
