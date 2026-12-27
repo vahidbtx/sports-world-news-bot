@@ -180,17 +180,28 @@ async def run_cycle(
 
     store = state_store or StateStore()
     state = store.load()
+    launch_backlog_held = 0
+    if (
+        settings.publish_enabled
+        and settings.telegram_bot_token
+        and settings.telegram_chat_id
+        and not state["launch_initialized"]
+    ):
+        launch_backlog_held = store.hold_pending_for_launch(state, clock)
+
     pending = state["pending"]
+    held_for_launch = state["held_for_launch"]
     pending_urls = {item.get("url") for item in pending if isinstance(item, dict)}
-    seen_urls = set(state["published_urls"]) | pending_urls
+    held_urls = {item.get("url") for item in held_for_launch if isinstance(item, dict)}
+    seen_urls = set(state["published_urls"]) | pending_urls | held_urls
     seen_fingerprints = set(state["published_fingerprints"]) | {
         item.get("fingerprint")
-        for item in pending
+        for item in [*pending, *held_for_launch]
         if isinstance(item, dict) and item.get("fingerprint")
     }
     seen_stories = list(state["published_stories"]) + [
         {"title": item.get("title", ""), "published_at": item.get("published_at", "")}
-        for item in pending
+        for item in [*pending, *held_for_launch]
         if isinstance(item, dict)
     ]
     rss = collector or CompositeCollector(settings.request_timeout_seconds)
@@ -208,6 +219,8 @@ async def run_cycle(
         "rejected_non_sports": 0,
         "rejected_below_score": 0,
         "pending_added": 0,
+        "launch_backlog_held": launch_backlog_held,
+        "held_for_launch_total": len(state["held_for_launch"]),
         "publishing": "disabled",
         "publish_attempted": 0,
         "published": 0,
