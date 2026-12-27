@@ -143,6 +143,7 @@ def test_ambiguous_send_failure_is_quarantined_and_never_retried(tmp_path):
     assert second["publish_skipped"] == 1
     assert len(saved["pending"]) == 1
     assert saved["send_journal"][article.url]["status"] == "uncertain"
+    assert "network timeout" not in saved["send_journal"][article.url]["reason"]
 
 
 def test_interrupted_sending_state_is_quarantined_on_recovery(tmp_path):
@@ -159,3 +160,24 @@ def test_interrupted_sending_state_is_quarantined_on_recovery(tmp_path):
     assert publisher.messages == []
     assert result["publish_uncertain"] == 1
     assert store.load()["send_journal"][article.url]["status"] == "uncertain"
+
+
+
+def test_already_published_story_fingerprint_is_not_sent_again(tmp_path):
+    now = datetime(2026, 12, 27, 18, tzinfo=timezone.utc)
+    config = tmp_path / "sources.json"
+    write_empty_config(config)
+    store = StateStore(tmp_path / "state.json")
+    article = make_article(now)
+    seed_pending(store, article)
+    state = store.load()
+    state["published_fingerprints"].append(story_fingerprint(article))
+    store.save(state)
+    publisher = FakePublisher()
+
+    result = run(make_settings(True), config, store, publisher, now)
+
+    assert publisher.messages == []
+    assert result["published"] == 0
+    assert result["publish_skipped"] == 1
+    assert len(store.load()["pending"]) == 1
