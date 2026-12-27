@@ -9,29 +9,29 @@
       "category": "sports",
       "sports_only": false,
       "language": "fa",
-      "notes": "Dedicated sports category RSS linked from Tasnim's official RSS index. Still validate from GitHub Actions runner before treating as operational."
+      "notes": "Dedicated sports category RSS linked from Tasnim's official RSS index and successfully fetched by GitHub Actions runner."
     },
     {
       "id": "mehr_sports",
       "name": "خبرگزاری مهر - ورزش",
       "feed_url": "https://www.mehrnews.com/rss/tp/9",
       "enabled": true,
-      "trusted": false,
+      "trusted": true,
       "category": "sports",
       "sports_only": false,
       "language": "fa",
-      "notes": "Dedicated sports service RSS listed in Mehr News RSS directory. Validate from GitHub Actions runner."
+      "notes": "Dedicated sports service RSS listed in Mehr News RSS directory and successfully fetched by GitHub Actions runner."
     },
     {
       "id": "khabaronline_sports",
       "name": "خبرآنلاین - ورزش",
       "feed_url": "https://www.khabaronline.ir/RSS/Service/sport",
       "enabled": true,
-      "trusted": false,
+      "trusted": true,
       "category": "sports",
       "sports_only": false,
       "language": "fa",
-      "notes": "Sports RSS endpoint identified by current feed directory listing. Validate from GitHub Actions runner."
+      "notes": "Dedicated sports RSS endpoint listed by current feed directory and successfully fetched by GitHub Actions runner."
     },
     {
       "id": "isna_all_news",
