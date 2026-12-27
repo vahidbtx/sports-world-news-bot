@@ -1,4 +1,16 @@
 {
-  "sources": [],
-  "note": "No feeds are enabled until URLs, ownership, language, reliability and update cadence are verified."
+  "sources": [
+    {
+      "id": "yjc_all_news",
+      "name": "باشگاه خبرنگاران جوان",
+      "feed_url": "https://www.yjc.ir/fa/rss/allnews",
+      "enabled": true,
+      "trusted": false,
+      "category": "sports",
+      "sports_only": true,
+      "language": "fa",
+      "notes": "Mixed-category Persian feed. Sports-only keyword gate is mandatory. Collection only; publishing remains disabled."
+    }
+  ],
+  "note": "The YJC RSS endpoint is listed as active by independent RSS monitoring. This feed is mixed-category; only articles passing the local sports-topic gate enter pending. Validate live GitHub Actions diagnostics before adding more sources."
 }
