@@ -1,0 +1,161 @@
+import asyncio
+import json
+from datetime import datetime, timedelta, timezone
+
+from sports_world.models import Article
+from sports_world.pipeline import run_cycle
+from sports_world.settings import Settings
+from sports_world.state import StateStore
+from sports_world.dedup import story_fingerprint
+
+
+class FakePublisher:
+    def __init__(self, message_id=321, error=None):
+        self.message_id = message_id
+        self.error = error
+        self.messages = []
+
+    async def send_message(self, text):
+        self.messages.append(text)
+        if self.error is not None:
+            raise self.error
+        return self.message_id
+
+
+class EmptyCollector:
+    async def collect(self, source):
+        return []
+
+
+def make_settings(enabled):
+    return Settings(
+        telegram_bot_token="test-token",
+        telegram_chat_id="@donyaye_varzesh24",
+        publish_enabled=enabled,
+        min_publish_score=60,
+        max_article_age_hours=18,
+        request_timeout_seconds=1,
+    )
+
+
+def make_article(now):
+    return Article(
+        title="قهرمانی تاریخی تیم ملی",
+        url="https://example.com/sport/championship",
+        source_id="trusted-sports",
+        published_at=now - timedelta(minutes=10),
+        summary="شرح کامل خبر ورزشی",
+        category="sports",
+        source_name="رسانه ورزشی",
+        score=85,
+    )
+
+
+def write_empty_config(path):
+    path.write_text(json.dumps({"sources": []}), encoding="utf-8")
+
+
+def seed_pending(store, article, journal=None):
+    state = store.load()
+    state["pending"].append({
+        "title": article.title,
+        "url": article.url,
+        "source_id": article.source_id,
+        "source_name": article.source_name,
+        "published_at": article.published_at.isoformat(),
+        "summary": article.summary,
+        "category": article.category,
+        "score": article.score,
+        "fingerprint": story_fingerprint(article),
+    })
+    if journal:
+        state["send_journal"][article.url] = journal
+    store.save(state)
+
+
+def run(settings, config, store, publisher, now):
+    return asyncio.run(run_cycle(
+        settings,
+        config_path=config,
+        state_store=store,
+        collector=EmptyCollector(),
+        now=now,
+        publisher=publisher,
+    ))
+
+
+def test_publish_disabled_keeps_pending_and_never_calls_telegram(tmp_path):
+    now = datetime(2026, 12, 27, 18, tzinfo=timezone.utc)
+    config = tmp_path / "sources.json"
+    write_empty_config(config)
+    store = StateStore(tmp_path / "state.json")
+    article = make_article(now)
+    seed_pending(store, article)
+    publisher = FakePublisher()
+
+    result = run(make_settings(False), config, store, publisher, now)
+
+    assert result["published"] == 0
+    assert publisher.messages == []
+    assert len(store.load()["pending"]) == 1
+
+
+def test_successful_send_records_message_and_removes_pending(tmp_path):
+    now = datetime(2026, 12, 27, 18, tzinfo=timezone.utc)
+    config = tmp_path / "sources.json"
+    write_empty_config(config)
+    store = StateStore(tmp_path / "state.json")
+    article = make_article(now)
+    seed_pending(store, article)
+    publisher = FakePublisher(message_id=987)
+
+    result = run(make_settings(True), config, store, publisher, now)
+
+    saved = store.load()
+    assert result["published"] == 1
+    assert result["publish_uncertain"] == 0
+    assert len(publisher.messages) == 1
+    assert publisher.messages[0].startswith("📰 قهرمانی تاریخی تیم ملی")
+    assert "https://example.com" not in publisher.messages[0]
+    assert saved["pending"] == []
+    assert article.url in saved["published_urls"]
+    assert saved["send_journal"][article.url]["status"] == "sent"
+    assert saved["send_journal"][article.url]["telegram_message_id"] == 987
+
+
+def test_ambiguous_send_failure_is_quarantined_and_never_retried(tmp_path):
+    now = datetime(2026, 12, 27, 18, tzinfo=timezone.utc)
+    config = tmp_path / "sources.json"
+    write_empty_config(config)
+    store = StateStore(tmp_path / "state.json")
+    article = make_article(now)
+    seed_pending(store, article)
+    failed_publisher = FakePublisher(error=TimeoutError("network timeout"))
+
+    first = run(make_settings(True), config, store, failed_publisher, now)
+    second_publisher = FakePublisher()
+    second = run(make_settings(True), config, store, second_publisher, now)
+
+    saved = store.load()
+    assert first["publish_uncertain"] == 1
+    assert first["publishing"] == "stopped_after_uncertain_send"
+    assert second_publisher.messages == []
+    assert second["publish_skipped"] == 1
+    assert len(saved["pending"]) == 1
+    assert saved["send_journal"][article.url]["status"] == "uncertain"
+
+
+def test_interrupted_sending_state_is_quarantined_on_recovery(tmp_path):
+    now = datetime(2026, 12, 27, 18, tzinfo=timezone.utc)
+    config = tmp_path / "sources.json"
+    write_empty_config(config)
+    store = StateStore(tmp_path / "state.json")
+    article = make_article(now)
+    seed_pending(store, article, {"status": "sending"})
+    publisher = FakePublisher()
+
+    result = run(make_settings(True), config, store, publisher, now)
+
+    assert publisher.messages == []
+    assert result["publish_uncertain"] == 1
+    assert store.load()["send_journal"][article.url]["status"] == "uncertain"
