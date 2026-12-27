@@ -8,6 +8,8 @@ on:
     paths:
       - ".github/workflows/publisher.yml"
       - "config/sources.json"
+      - "sports_world/**"
+      - "requirements.txt"
   schedule:
     - cron: "*/5 * * * *"
 
