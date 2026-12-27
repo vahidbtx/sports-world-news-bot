@@ -180,4 +180,6 @@ def test_already_published_story_fingerprint_is_not_sent_again(tmp_path):
     assert publisher.messages == []
     assert result["published"] == 0
     assert result["publish_skipped"] == 1
-    assert len(store.load()["pending"]) == 1
+    saved = store.load()
+    assert saved["pending"] == []
+    assert saved["send_journal"][article.url]["status"] == "expired"
