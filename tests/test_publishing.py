@@ -67,6 +67,7 @@ def seed_pending(store, article, journal=None, launch_initialized=True):
         "summary": article.summary,
         "category": article.category,
         "score": article.score,
+        "image_url": article.image_url,
         "fingerprint": story_fingerprint(article),
     })
     if journal:
@@ -241,3 +242,41 @@ def test_launch_backlog_is_not_reintroduced_as_a_new_duplicate(tmp_path):
     assert result["duplicates"] == 1
     assert publisher.messages == []
     assert len(saved["held_for_launch"]) == 1
+
+class FakePhotoPublisher(FakePublisher):
+    def __init__(self, message_id=654):
+        super().__init__(message_id=message_id)
+        self.photos = []
+
+    async def send_photo(self, photo, caption):
+        self.photos.append((photo, caption))
+        return self.message_id
+
+
+def test_validated_image_is_sent_with_caption_and_recorded_once(tmp_path, monkeypatch):
+    now = datetime(2026, 12, 27, 18, tzinfo=timezone.utc)
+    config = tmp_path / "sources.json"
+    write_empty_config(config)
+    store = StateStore(tmp_path / "state.json")
+    article = make_article(now)
+    article.image_url = "https://cdn.example.com/sports.jpg"
+    seed_pending(store, article)
+    publisher = FakePhotoPublisher()
+
+    async def fake_fetch(url, timeout):
+        assert url == article.image_url
+        return b"validated-jpeg-bytes"
+
+    monkeypatch.setattr("sports_world.pipeline.fetch_quality_image", fake_fetch)
+
+    result = run(make_settings(True), config, store, publisher, now)
+
+    saved = store.load()
+    assert result["published"] == 1
+    assert result["published_with_image"] == 1
+    assert result["published_text_only"] == 0
+    assert publisher.photos == [(b"validated-jpeg-bytes", publisher.photos[0][1])]
+    assert publisher.photos[0][1].startswith("📰 <b>«قهرمانی تاریخی تیم ملی»</b>")
+    assert saved["pending"] == []
+    assert saved["send_journal"][article.url]["telegram_message_id"] == 654
+
