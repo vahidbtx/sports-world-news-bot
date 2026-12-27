@@ -7,7 +7,7 @@
       "enabled": true,
       "trusted": true,
       "category": "sports",
-      "sports_only": false,
+      "sports_only": true,
       "language": "fa",
       "notes": "Specialist sports publisher RSS; live collection previously verified."
     },
@@ -19,7 +19,7 @@
       "enabled": true,
       "trusted": true,
       "category": "sports",
-      "sports_only": false,
+      "sports_only": true,
       "language": "fa",
       "notes": "Official sports news listing. Uses page-relative publication time; items without a parseable relative timestamp are rejected."
     },
@@ -34,10 +34,10 @@
       "enabled": true,
       "trusted": false,
       "category": "sports",
-      "sports_only": false,
+      "sports_only": true,
       "language": "fa",
       "notes": "Discovery aggregator only. Entries from publishers outside the explicit specialist allowlist are rejected. Parseek itself is never treated as the publisher."
     }
   ],
-  "note": "Only specialist sports publishers may reach the pending queue. Parseek is discovery-only and its original article hostname must match the allowlist. Publishing remains disabled."
+  "note": "All enabled source entries must pass the multi-sport relevance classifier. Parseek is discovery-only; original publisher must match the explicit specialist allowlist. Publishing remains disabled."
 }
