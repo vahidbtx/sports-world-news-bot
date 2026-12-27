@@ -37,5 +37,5 @@ def format_post(article: Article) -> str:
     return (
         f"📰 <b>«{title}»</b>\n\n"
         f"{summary}\n\n"
-        f"🔔 دنیای ورزش | @donyaye_varzesh24"
+        f"⚽ دنیای ورزش | @donyaye_varzesh24"
     )
