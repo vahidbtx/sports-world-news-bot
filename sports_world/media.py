@@ -18,20 +18,29 @@ MAX_PIXELS = 40_000_000
 ALLOWED_FORMATS = {"JPEG", "PNG", "WEBP"}
 
 
-def _public_https_url(url: str) -> bool:
+async def _public_https_url(url: str) -> bool:
     try:
         parsed = urlsplit(url)
         if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
             return False
         host = parsed.hostname.rstrip(".").lower()
+        if host == "localhost":
+            return False
         try:
             address = ipaddress.ip_address(host)
             return address.is_global
         except ValueError:
-            return bool(host and "." in host and host not in {"localhost"})
-    except ValueError:
+            if "." not in host:
+                return False
+        loop = asyncio.get_running_loop()
+        records = await loop.getaddrinfo(
+            host, parsed.port or 443, type=socket.SOCK_STREAM
+        )
+        return bool(records) and all(
+            ipaddress.ip_address(record[4][0]).is_global for record in records
+        )
+    except (OSError, ValueError):
         return False
-
 
 def _is_usable_image(data: bytes, content_type: str) -> bool:
     if not MIN_IMAGE_BYTES <= len(data) <= MAX_IMAGE_BYTES:
@@ -58,7 +67,7 @@ def _is_usable_image(data: bytes, content_type: str) -> bool:
 
 async def fetch_quality_image(url: str, timeout_seconds: float = 10.0) -> bytes | None:
     """Fetch only a sufficiently large, decodable image attached to the story."""
-    if not url or not _public_https_url(url):
+    if not url or not await _public_https_url(url):
         return None
     try:
         async with httpx.AsyncClient(
@@ -68,7 +77,7 @@ async def fetch_quality_image(url: str, timeout_seconds: float = 10.0) -> bytes 
         ) as client:
             async with client.stream("GET", url) as response:
                 response.raise_for_status()
-                if not _public_https_url(str(response.url)):
+                if not await _public_https_url(str(response.url)):
                     return None
                 content_type = response.headers.get("content-type", "")
                 content_length = response.headers.get("content-length")
