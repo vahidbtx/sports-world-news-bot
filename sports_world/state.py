@@ -20,6 +20,7 @@ class StateStore:
             return {
                 "published_urls": [],
                 "published_fingerprints": [],
+                "published_stories": [],
                 "pending": [],
                 "send_journal": {},
             }
@@ -27,6 +28,7 @@ class StateStore:
         for key, default in (
             ("published_urls", []),
             ("published_fingerprints", []),
+            ("published_stories", []),
             ("pending", []),
             ("send_journal", {}),
         ):
@@ -90,6 +92,11 @@ class StateStore:
             state["published_urls"].append(article.url)
         if fingerprint not in state["published_fingerprints"]:
             state["published_fingerprints"].append(fingerprint)
+        state["published_stories"].append({
+            "title": article.title,
+            "published_at": article.published_at.isoformat(),
+            "url": article.url,
+        })
         state["send_journal"][article.url] = {
             "status": "sent",
             "fingerprint": fingerprint,
