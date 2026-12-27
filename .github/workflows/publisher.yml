@@ -10,6 +10,7 @@ on:
       - "config/sources.json"
       - "sports_world/**"
       - "requirements.txt"
+  # Run a collection and publishing cycle every five minutes (GitHub best-effort scheduling).
   schedule:
     - cron: "*/5 * * * *"
 
