@@ -1,17 +1,24 @@
 from __future__ import annotations
 
+import asyncio
 import json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, Protocol
 
 from sports_world.collector import RSSCollector
 from sports_world.classification import is_sports_article
 from sports_world.dedup import is_duplicate, story_fingerprint
+from sports_world.formatter import format_post
 from sports_world.models import Article
 from sports_world.scoring import score_article
 from sports_world.settings import Settings
 from sports_world.state import StateStore
+from sports_world.telegram import TelegramPublisher
+
+
+class MessagePublisher(Protocol):
+    async def send_message(self, text: str) -> int: ...
 
 
 def _article_record(article: Article) -> dict[str, Any]:
@@ -28,14 +35,117 @@ def _article_record(article: Article) -> dict[str, Any]:
     }
 
 
+def _article_from_record(record: dict[str, Any]) -> Article:
+    article = Article(
+        title=str(record["title"]),
+        url=str(record["url"]),
+        source_id=str(record["source_id"]),
+        published_at=datetime.fromisoformat(str(record["published_at"])),
+        summary=str(record.get("summary", "")),
+        category=str(record.get("category", "sports")),
+        source_name=str(record.get("source_name", record.get("source_id", ""))),
+        score=int(record.get("score", 0)),
+    )
+    return article
+
+
+async def _publish_pending(
+    settings: Settings,
+    store: StateStore,
+    state: dict[str, Any],
+    diagnostics: dict[str, Any],
+    publisher: MessagePublisher | None,
+    now: datetime,
+) -> None:
+    diagnostics["publishing"] = "enabled"
+    diagnostics["publish_attempted"] = 0
+    diagnostics["published"] = 0
+    diagnostics["publish_uncertain"] = 0
+    diagnostics["publish_skipped"] = 0
+
+    if publisher is None:
+        if not settings.telegram_bot_token or not settings.telegram_chat_id:
+            raise ValueError("Publishing is enabled but Telegram credentials are missing")
+        publisher = TelegramPublisher(
+            settings.telegram_bot_token,
+            settings.telegram_chat_id,
+            settings.request_timeout_seconds,
+        )
+
+    # A previous run may have stopped after persisting "sending". The request
+    # outcome cannot be inferred safely, so quarantine it instead of retrying.
+    for record in list(state["pending"]):
+        if not isinstance(record, dict):
+            continue
+        url = str(record.get("url", ""))
+        journal = state["send_journal"].get(url, {})
+        if journal.get("status") == "sending":
+            store.mark_uncertain(state, url, "Previous run ended while send outcome was unknown")
+            diagnostics["publish_uncertain"] += 1
+
+    for record in list(state["pending"]):
+        if not isinstance(record, dict):
+            diagnostics["publish_skipped"] += 1
+            continue
+        url = str(record.get("url", ""))
+        journal = state["send_journal"].get(url, {})
+        if journal.get("status") in {"sent", "uncertain"}:
+            diagnostics["publish_skipped"] += 1
+            continue
+        if not url or url in set(state["published_urls"]):
+            diagnostics["publish_skipped"] += 1
+            continue
+
+        try:
+            article = _article_from_record(record)
+        except (KeyError, TypeError, ValueError):
+            diagnostics["publish_skipped"] += 1
+            continue
+
+        age = now - article.published_at
+        if age < timedelta(minutes=-5) or age > timedelta(hours=settings.max_article_age_hours):
+            store.mark_expired(state, article.url, "Article expired before publication")
+            diagnostics["publish_skipped"] += 1
+            continue
+        if article.score < settings.min_publish_score:
+            store.mark_expired(state, article.url, "Article no longer meets publication threshold")
+            diagnostics["publish_skipped"] += 1
+            continue
+
+        store.mark_sending(state, article)
+        diagnostics["publish_attempted"] += 1
+        try:
+            message_id = await publisher.send_message(format_post(article))
+        except Exception as exc:
+            # A timeout or transport failure can happen after Telegram accepted
+            # the message. Never retry automatically: doing so can duplicate it.
+            store.mark_uncertain(
+                state,
+                article.url,
+                f"{type(exc).__name__}: {exc}"[:300],
+            )
+            diagnostics["publish_uncertain"] += 1
+            diagnostics["publishing"] = "stopped_after_uncertain_send"
+            break
+
+        store.record_sent(state, article, message_id)
+        diagnostics["published"] += 1
+        if state["pending"]:
+            await asyncio.sleep(1.0)
+
+    if diagnostics["publishing"] == "enabled":
+        diagnostics["publishing"] = "completed"
+
+
 async def run_cycle(
     settings: Settings,
     config_path: Path = Path("config/sources.json"),
     state_store: StateStore | None = None,
     collector: RSSCollector | None = None,
     now: datetime | None = None,
+    publisher: MessagePublisher | None = None,
 ) -> dict[str, Any]:
-    """Collect and qualify candidate stories. This stage never publishes."""
+    """Collect qualified sports stories and publish only when explicitly enabled."""
     clock = now or datetime.now(timezone.utc)
     if clock.tzinfo is None:
         raise ValueError("Cycle time must be timezone-aware")
@@ -73,7 +183,11 @@ async def run_cycle(
         "rejected_non_sports": 0,
         "rejected_below_score": 0,
         "pending_added": 0,
-        "publishing": "disabled_in_collection_stage",
+        "publishing": "disabled",
+        "publish_attempted": 0,
+        "published": 0,
+        "publish_uncertain": 0,
+        "publish_skipped": 0,
     }
 
     for index, source in enumerate(sources):
@@ -146,5 +260,8 @@ async def run_cycle(
         diagnostics["status"] = "completed_with_source_errors"
     else:
         diagnostics["status"] = "collection_completed"
+
+    if settings.publish_enabled:
+        await _publish_pending(settings, store, state, diagnostics, publisher, clock)
 
     return diagnostics
