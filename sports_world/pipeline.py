@@ -52,7 +52,7 @@ async def run_cycle(
     pending = state["pending"]
     pending_urls = {item.get("url") for item in pending if isinstance(item, dict)}
     seen_urls = set(state["published_urls"]) | pending_urls
-    seen_fingerprints = set(state["published_fingerprints"])
+    seen_fingerprints = set(state["published_fingerprints"]) | {\n        item.get("fingerprint") for item in pending if isinstance(item, dict) and item.get("fingerprint")\n    }
     rss = collector or RSSCollector(settings.request_timeout_seconds)
 
     diagnostics: dict[str, Any] = {
