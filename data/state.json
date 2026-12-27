@@ -1,5 +1,39 @@
 {
-  "pending": [],
+  "pending": [
+    {
+      "category": "sports",
+      "fingerprint": "188b180bbdb85143c7f34620348deffc0d511ac1f9201e8ea487d30ce942f995",
+      "published_at": "2026-12-27T16:46:00+00:00",
+      "score": 64,
+      "source_id": "khabarvarzeshi_sports",
+      "source_name": "خبر ورزشی",
+      "summary": "لیگ برتر ایران با همه کمبودها و ضعف‌های فنی‌اش هنوز می‌تواند دوست‌داشتنی باشد؛ به شرط آنکه از دل همین مسابقات، مربیانی مثل سهراب بختیاری‌زاده، مهدی رجب‌زاده، پیروز قربانی و محرم نویدکیا بیرون بیایند.",
+      "title": "این بمب واقعی فوتبال ایران است؛ اولتیماتوم جدی یک مربی به خودش!",
+      "url": "https://khabarvarzeshi.com/news/567878/%D8%A7%DB%8C%D9%86-%D8%A8%D9%85%D8%A8-%D9%88%D8%A7%D9%82%D8%B9%DB%8C-%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D8%A7%D8%B3%D8%AA-%D8%A7%D9%88%D9%84%D8%AA%DB%8C%D9%85%D8%A7%D8%AA%D9%88%D9%85-%D8%AC%D8%AF%DB%8C-%DB%8C%DA%A9-%D9%85%D8%B1%D8%A8%DB%8C-%D8%A8%D9%87-%D8%AE%D9%88%D8%AF%D8%B4"
+    },
+    {
+      "category": "sports",
+      "fingerprint": "2adbe109b9dfa1934e0978b1244b16d54c901977fba5f6fe52ea57e9bd61aa70",
+      "published_at": "2026-12-27T15:54:19+00:00",
+      "score": 62,
+      "source_id": "khabarvarzeshi_sports",
+      "source_name": "خبر ورزشی",
+      "summary": "منچستریونایتد از ساعت ۲۰ امشب در اولدترافورد میزبان ناتینگهام فارست هست. هواداران این تیم از ساعاتی قبل بازی مقابل ورزشگاه اعتراضات‌شان به مدیران باشگاه و شرایط تیم را آغاز کرده اند.",
+      "title": "ویدیو| اعتراض دوباره سرخ‌ها مقابل ورزشگاه",
+      "url": "https://khabarvarzeshi.com/news/567879/%D9%88%DB%8C%D8%AF%DB%8C%D9%88-%D8%A7%D8%B9%D8%AA%D8%B1%D8%A7%D8%B6-%D8%AF%D9%88%D8%A8%D8%A7%D8%B1%D9%87-%D8%B3%D8%B1%D8%AE-%D9%87%D8%A7-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D9%88%D8%B1%D8%B2%D8%B4%DA%AF%D8%A7%D9%87"
+    },
+    {
+      "category": "sports",
+      "fingerprint": "7e8ae6516edde0b02bcae70354e6e3b95427756ddd3fd6e1ce746ec3c8805a67",
+      "published_at": "2026-12-27T15:16:00+00:00",
+      "score": 61,
+      "source_id": "khabarvarzeshi_sports",
+      "source_name": "خبر ورزشی",
+      "summary": "پرسپولیس در نیم‌فصل اول امسال، با انجام پنج بازی کمتر نسبت به فصل گذشته، دو امتیاز بیشتر کسب کرد؛ آماری که نشان می‌دهد شاگردان تارتار شروع بهتری داشته‌اند و حالا یکی از مدعیان اصلی قهرمانی هستند.",
+      "title": "پرسپولیس خیلی زودتر از فصل قبل سبقت گرفت!",
+      "url": "https://khabarvarzeshi.com/news/567860/%D9%BE%D8%B1%D8%B3%D9%BE%D9%88%D9%84%DB%8C%D8%B3-%D8%AE%DB%8C%D9%84%DB%8C-%D8%B2%D9%88%D8%AF%D8%AA%D8%B1-%D8%A7%D8%B2-%D9%81%D8%B5%D9%84-%D9%82%D8%A8%D9%84-%D8%B3%D8%A8%D9%82%D8%AA-%DA%AF%D8%B1%D9%81%D8%AA"
+    }
+  ],
   "published_fingerprints": [],
   "published_urls": [],
   "send_journal": {}
