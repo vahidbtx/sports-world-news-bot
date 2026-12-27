@@ -173,3 +173,37 @@ def test_below_threshold_articles_are_counted_as_rejected(tmp_path):
 
     assert result["rejected_below_score"] == 1
     assert result["pending_added"] == 0
+
+
+
+def test_varzesh3_html_source_accepts_listing_url_without_rss_feed_url(tmp_path):
+    now = datetime(2026, 12, 27, 12, tzinfo=timezone.utc)
+    article = Article(
+        "رکورد تاریخی ورزشکار ایرانی",
+        "https://varzesh3.ir/news/2455002/sample-story",
+        "varzesh3_news",
+        now - timedelta(minutes=5),
+        summary="شرح خبر ورزشی",
+        source_name="ورزش سه",
+    )
+    config = tmp_path / "sources.json"
+    write_config(config, [{
+        "id": "varzesh3_news",
+        "collector_type": "varzesh3_html",
+        "listing_url": "https://www.varzesh3.ir/news",
+        "enabled": True,
+        "trusted": True,
+    }])
+
+    result = asyncio.run(run_cycle(
+        make_settings(),
+        config_path=config,
+        state_store=StateStore(tmp_path / "state.json"),
+        collector=FakeCollector([article]),
+        now=now,
+    ))
+
+    assert result["status"] == "collection_completed"
+    assert result["invalid_source_entries"] == 0
+    assert result["enabled_sources"] == 1
+    assert result["pending_added"] == 1
