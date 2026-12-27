@@ -42,6 +42,7 @@ async def _public_https_url(url: str) -> bool:
     except (OSError, ValueError):
         return False
 
+
 def _is_usable_image(data: bytes, content_type: str) -> bool:
     if not MIN_IMAGE_BYTES <= len(data) <= MAX_IMAGE_BYTES:
         return False
@@ -96,7 +97,11 @@ async def fetch_quality_image(url: str, timeout_seconds: float = 10.0) -> bytes 
                     chunks.append(chunk)
         data = b"".join(chunks)
         if _is_usable_image(data, content_type):
-            return data
+            with Image.open(io.BytesIO(data)) as image:
+                output = io.BytesIO()
+                image.convert("RGB").save(output, format="JPEG", quality=90, optimize=True)
+                normalized = output.getvalue()
+            return normalized if MIN_IMAGE_BYTES <= len(normalized) <= MAX_IMAGE_BYTES else None
     except (httpx.HTTPError, OSError, ValueError, asyncio.TimeoutError):
         return None
     return None
