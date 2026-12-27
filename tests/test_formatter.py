@@ -4,7 +4,7 @@ from sports_world.formatter import format_post
 from sports_world.models import Article
 
 
-def test_persian_post_uses_newspaper_title_and_channel_signature():
+def test_persian_post_uses_bold_quoted_newspaper_title_and_channel_signature():
     article = Article(
         "عنوان خبر",
         "https://example.com/news",
@@ -16,7 +16,7 @@ def test_persian_post_uses_newspaper_title_and_channel_signature():
 
     rendered = format_post(article)
 
-    assert rendered.startswith("📰 عنوان خبر")
+    assert rendered.startswith("📰 <b>«عنوان خبر»</b>")
     assert "🔹 شرح خبر" in rendered
     assert "🔔 دنیای ورزش | @donyaye_varzesh24" in rendered
 
@@ -44,12 +44,13 @@ def test_summary_paragraphs_are_separated_and_prefixed():
         "https://example.com/news",
         "src",
         datetime.now(timezone.utc),
-        summary="پاراگراف اول\n\nپاراگراف دوم",
+        summary="پاراگراف اول\\n\\nپاراگراف دوم",
     )
 
     rendered = format_post(article)
 
-    assert "🔹 پاراگراف اول\n\n🔹 پاراگراف دوم" in rendered
+    assert "🔹 پاراگراف اول\\n\\n🔹 پاراگراف دوم" in rendered
+
 
 def test_repeated_summary_sentence_is_rendered_once():
     sentence = "مارکو باکیچ هنوز با مدیران پرسپولیس برای فسخ قرارداد به توافق نرسیده است."
@@ -64,3 +65,19 @@ def test_repeated_summary_sentence_is_rendered_once():
     rendered = format_post(article)
 
     assert rendered.count(sentence) == 1
+
+
+def test_html_special_characters_are_escaped():
+    article = Article(
+        "خبر <ویژه> & مهم",
+        "https://example.com/news",
+        "src",
+        datetime.now(timezone.utc),
+        summary="نتیجه 5 < 6 و باشگاه A & B",
+    )
+
+    rendered = format_post(article)
+
+    assert "📰 <b>«خبر &lt;ویژه&gt; &amp; مهم»</b>" in rendered
+    assert "5 &lt; 6" in rendered
+    assert "A &amp; B" in rendered
