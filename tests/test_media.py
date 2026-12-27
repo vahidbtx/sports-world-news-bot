@@ -6,6 +6,7 @@ import random
 from PIL import Image
 
 from sports_world.media import _is_usable_image
+from sports_world.collector import _entry_image_url
 
 
 def make_image(width: int, height: int) -> bytes:
@@ -37,3 +38,15 @@ def test_rejects_non_image_payload_and_mismatched_content_type():
 
     assert _is_usable_image(image, "text/html") is False
     assert _is_usable_image(b"not an image" * 3000, "image/jpeg") is False
+
+
+def test_rss_image_selection_prefers_largest_item_attached_image():
+    entry = {
+        "media_content": [
+            {"url": "https://cdn.example.com/thumb.jpg", "type": "image/jpeg", "width": "320", "height": "180"},
+            {"url": "https://cdn.example.com/large.jpg", "type": "image/jpeg", "width": "1280", "height": "720"},
+        ],
+        "media_thumbnail": [{"url": "https://cdn.example.com/small.jpg"}],
+    }
+
+    assert _entry_image_url(entry) == "https://cdn.example.com/large.jpg"
