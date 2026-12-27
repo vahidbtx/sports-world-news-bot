@@ -1,4 +1,5 @@
 from __future__ import annotations
+
 import httpx
 
 
@@ -12,8 +13,15 @@ class TelegramPublisher:
 
     async def send_message(self, text: str) -> int:
         async with httpx.AsyncClient(timeout=self.timeout_seconds) as client:
-            response = await client.post(f"{self.base_url}/sendMessage", json={
-                "chat_id": self.chat_id, "text": text, "disable_web_page_preview": False})
+            response = await client.post(
+                f"{self.base_url}/sendMessage",
+                json={
+                    "chat_id": self.chat_id,
+                    "text": text,
+                    "parse_mode": "HTML",
+                    "disable_web_page_preview": False,
+                },
+            )
             response.raise_for_status()
             payload = response.json()
         if not payload.get("ok") or "result" not in payload:
