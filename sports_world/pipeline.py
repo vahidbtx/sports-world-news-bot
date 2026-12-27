@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import asyncio
 import json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -42,11 +41,12 @@ async def run_cycle(
     clock = clock.astimezone(timezone.utc)
 
     config = json.loads(config_path.read_text(encoding="utf-8"))
+    if not isinstance(config, dict):
+        raise ValueError("Source configuration must be a JSON object")
     sources = config.get("sources", [])
     if not isinstance(sources, list):
         raise ValueError("config.sources must be a list")
 
-    enabled_sources = [source for source in sources if source.get("enabled") is True]
     store = state_store or StateStore()
     state = store.load()
     pending = state["pending"]
@@ -62,18 +62,41 @@ async def run_cycle(
     diagnostics: dict[str, Any] = {
         "cycle_at": clock.isoformat(),
         "configured_sources": len(sources),
-        "enabled_sources": len(enabled_sources),
+        "enabled_sources": 0,
+        "invalid_source_entries": 0,
         "sources": {},
         "collected": 0,
         "eligible": 0,
         "duplicates": 0,
         "rejected_old_or_future": 0,
+        "rejected_below_score": 0,
         "pending_added": 0,
         "publishing": "disabled_in_collection_stage",
     }
 
-    for source in enabled_sources:
-        source_id = str(source.get("id", "unknown"))
+    for index, source in enumerate(sources):
+        if not isinstance(source, dict):
+            diagnostics["invalid_source_entries"] += 1
+            diagnostics["sources"][f"invalid_entry_{index}"] = {
+                "status": "invalid_configuration",
+                "error": "Source entry must be a JSON object",
+            }
+            continue
+        if source.get("enabled") is not True:
+            continue
+
+        source_id = source.get("id")
+        feed_url = source.get("feed_url")
+        if not isinstance(source_id, str) or not source_id.strip() or not isinstance(feed_url, str) or not feed_url.strip():
+            diagnostics["invalid_source_entries"] += 1
+            diagnostics["sources"][f"invalid_entry_{index}"] = {
+                "status": "invalid_configuration",
+                "error": "Enabled source requires non-empty string fields: id and feed_url",
+            }
+            continue
+
+        source_id = source_id.strip()
+        diagnostics["enabled_sources"] += 1
         source_result = {"status": "ok", "collected": 0, "eligible": 0}
         try:
             articles = await rss.collect(source)
@@ -85,8 +108,9 @@ async def run_cycle(
                     diagnostics["rejected_old_or_future"] += 1
                     continue
 
-                score_article(article, bool(source.get("trusted", False)))
+                score_article(article, bool(source.get("trusted", False)), now=clock)
                 if article.score < settings.min_publish_score:
+                    diagnostics["rejected_below_score"] += 1
                     continue
 
                 if is_duplicate(article, seen_urls, seen_fingerprints):
@@ -108,9 +132,11 @@ async def run_cycle(
     if diagnostics["pending_added"]:
         store.save(state)
 
-    if not enabled_sources:
+    if diagnostics["enabled_sources"] == 0:
         diagnostics["status"] = "blocked_no_enabled_sources"
-    elif any(item["status"] == "error" for item in diagnostics["sources"].values()):
+    elif diagnostics["invalid_source_entries"] or any(
+        item["status"] != "ok" for item in diagnostics["sources"].values()
+    ):
         diagnostics["status"] = "completed_with_source_errors"
     else:
         diagnostics["status"] = "collection_completed"
