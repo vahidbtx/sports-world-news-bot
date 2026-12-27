@@ -4,14 +4,18 @@ from sports_world.models import Article
 
 
 def format_post(article: Article) -> str:
+    """Render a Persian sports-news post without exposing the source URL."""
     title = article.title.strip()
-    summary = " ".join(article.summary.split()).strip()
+    summary = "\n\n".join(
+        f"🔹 {paragraph.strip()}"
+        for paragraph in article.summary.splitlines()
+        if paragraph.strip()
+    )
     if not summary:
-        summary = "جزئیات بیشتر در پیوند منبع قابل مشاهده است."
+        summary = "🔹 جزئیات تکمیلی این خبر در حال بررسی است."
+
     return (
-        f"🔔 {title}\n\n"
-        f"🔹 {summary}\n\n"
-        f"🔹 منبع: {article.source_name}\n\n"
-        f"🔔 دنیای ورزش | @donyaye_varzesh24\n\n"
-        f"🔗 {article.url}"
+        f"📰 {title}\n\n"
+        f"{summary}\n\n"
+        f"🔔 دنیای ورزش | @donyaye_varzesh24"
     )
