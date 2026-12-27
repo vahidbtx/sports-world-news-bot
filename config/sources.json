@@ -26,7 +26,7 @@
     {
       "id": "parseek_sports_discovery",
       "name": "پارسیک - کشف خبر ورزشی",
-      "feed_url": "https://www.parseek.com/rss/?type=SPORT",
+      "feed_url": "http://www.parseek.com/rss/?type=SPORT",
       "allowed_domains": [
         "khabarvarzeshi.com",
         "varzesh3.ir"
@@ -36,7 +36,7 @@
       "category": "sports",
       "sports_only": false,
       "language": "fa",
-      "notes": "Discovery aggregator only. Entries from publishers outside the explicit specialist allowlist are rejected. Parseek itself is never treated as the publisher."
+      "notes": "Discovery-only aggregator using the publisher-documented SPORT RSS endpoint. Original article links are accepted only from the explicit specialist publisher allowlist; current live runner returned zero accepted entries, so this source is not counted as operational yet."
     }
   ],
   "note": "All enabled source entries must pass the multi-sport relevance classifier. Parseek is discovery-only; original publisher must match the explicit specialist allowlist. Publishing remains disabled."
