@@ -140,9 +140,14 @@ class _Varzesh3ListingParser(HTMLParser):
         href = attrs_map.get("href") or ""
         if self.current is not None:
             self._finish()
-        if re.match(r"^/news/\d+/", href):
+        absolute_url = urljoin("https://www.varzesh3.ir/news", href)
+        parsed_url = urlsplit(absolute_url)
+        if (
+            _host(absolute_url) == "varzesh3.ir"
+            and re.match(r"^/news/\\d+/", parsed_url.path)
+        ):
             self.current = {
-                "url": href,
+                "url": absolute_url,
                 "title": "",
                 "summary": "",
                 "relative_time": self.text_tail[-120:],
