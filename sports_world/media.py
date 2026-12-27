@@ -62,7 +62,7 @@ def _is_usable_image(data: bytes, content_type: str) -> bool:
                 return False
             image.verify()
         return True
-    except (UnidentifiedImageError, OSError, ValueError, Image.DecompressionBombError):
+    except (UnidentifiedImageError, OSError, ValueError, SyntaxError, EOFError, Image.DecompressionBombError):
         return False
 
 
@@ -73,7 +73,7 @@ async def fetch_quality_image(url: str, timeout_seconds: float = 10.0) -> bytes 
     try:
         async with httpx.AsyncClient(
             timeout=httpx.Timeout(timeout_seconds, connect=timeout_seconds),
-            follow_redirects=True,
+            follow_redirects=False,
             headers={"User-Agent": "SportsWorldNewsBot/0.1"},
         ) as client:
             async with client.stream("GET", url) as response:
