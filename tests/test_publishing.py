@@ -55,8 +55,9 @@ def write_empty_config(path):
     path.write_text(json.dumps({"sources": []}), encoding="utf-8")
 
 
-def seed_pending(store, article, journal=None):
+def seed_pending(store, article, journal=None, launch_initialized=True):
     state = store.load()
+    state["launch_initialized"] = launch_initialized
     state["pending"].append({
         "title": article.title,
         "url": article.url,
@@ -184,3 +185,59 @@ def test_already_published_story_fingerprint_is_not_sent_again(tmp_path):
     saved = store.load()
     assert saved["pending"] == []
     assert saved["send_journal"][article.url]["status"] == "expired"
+
+
+def test_first_live_cycle_holds_existing_backlog_and_only_publishes_new_items(tmp_path):
+    now = datetime(2026, 12, 27, 18, tzinfo=timezone.utc)
+    config = tmp_path / "sources.json"
+    write_empty_config(config)
+    store = StateStore(tmp_path / "state.json")
+    backlog = make_article(now)
+    seed_pending(store, backlog, launch_initialized=False)
+    publisher = FakePublisher()
+
+    result = run(make_settings(True), config, store, publisher, now)
+
+    saved = store.load()
+    assert result["launch_backlog_held"] == 1
+    assert result["published"] == 0
+    assert publisher.messages == []
+    assert saved["pending"] == []
+    assert len(saved["held_for_launch"]) == 1
+    assert saved["held_for_launch"][0]["url"] == backlog.url
+    assert saved["launch_initialized"] is True
+
+
+def test_launch_backlog_is_not_reintroduced_as_a_new_duplicate(tmp_path):
+    now = datetime(2026, 12, 27, 18, tzinfo=timezone.utc)
+    config = tmp_path / "sources.json"
+    config.write_text(json.dumps({"sources": [{
+        "id": "trusted-sports",
+        "feed_url": "https://example.com/rss",
+        "enabled": True,
+        "trusted": True,
+    }]}), encoding="utf-8")
+    store = StateStore(tmp_path / "state.json")
+    backlog = make_article(now)
+    seed_pending(store, backlog, launch_initialized=False)
+
+    class BacklogCollector:
+        async def collect(self, source):
+            return [make_article(now)]
+
+    publisher = FakePublisher()
+    result = asyncio.run(run_cycle(
+        make_settings(True),
+        config_path=config,
+        state_store=store,
+        collector=BacklogCollector(),
+        now=now,
+        publisher=publisher,
+    ))
+
+    saved = store.load()
+    assert result["launch_backlog_held"] == 1
+    assert result["pending_added"] == 0
+    assert result["duplicates"] == 1
+    assert publisher.messages == []
+    assert len(saved["held_for_launch"]) == 1
