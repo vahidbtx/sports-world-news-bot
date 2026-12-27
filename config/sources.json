@@ -1,49 +1,49 @@
 {
   "sources": [
     {
-      "id": "tasnim_all_news",
-      "name": "خبرگزاری تسنیم",
-      "feed_url": "https://www.tasnimnews.ir/fa/rss",
+      "id": "tasnim_sports",
+      "name": "خبرگزاری تسنیم - ورزشی",
+      "feed_url": "https://www.tasnimnews.ir/fa/rss/feeds/3/0/0/0",
       "enabled": true,
       "trusted": false,
       "category": "sports",
-      "sports_only": true,
+      "sports_only": false,
       "language": "fa",
-      "notes": "Official Tasnim RSS index. Mixed-category feed; retain the sports-topic gate until a dedicated sports RSS endpoint is verified."
+      "notes": "Dedicated sports category RSS linked from Tasnim's official RSS index. Still validate from GitHub Actions runner before treating as operational."
+    },
+    {
+      "id": "mehr_sports",
+      "name": "خبرگزاری مهر - ورزش",
+      "feed_url": "https://www.mehrnews.com/rss/tp/9",
+      "enabled": true,
+      "trusted": false,
+      "category": "sports",
+      "sports_only": false,
+      "language": "fa",
+      "notes": "Dedicated sports service RSS listed in Mehr News RSS directory. Validate from GitHub Actions runner."
+    },
+    {
+      "id": "khabaronline_sports",
+      "name": "خبرآنلاین - ورزش",
+      "feed_url": "https://www.khabaronline.ir/RSS/Service/sport",
+      "enabled": true,
+      "trusted": false,
+      "category": "sports",
+      "sports_only": false,
+      "language": "fa",
+      "notes": "Sports RSS endpoint identified by current feed directory listing. Validate from GitHub Actions runner."
     },
     {
       "id": "isna_all_news",
-      "name": "خبرگزاری ایسنا",
+      "name": "خبرگزاری ایسنا - فید عمومی (موقتاً غیرفعال)",
       "feed_url": "https://www.isna.ir/rss",
-      "enabled": true,
+      "enabled": false,
       "trusted": false,
       "category": "sports",
       "sports_only": true,
       "language": "fa",
-      "notes": "ISNA RSS feed. Mixed-category feed; retain the sports-topic gate."
-    },
-    {
-      "id": "mehr_all_news",
-      "name": "خبرگزاری مهر",
-      "feed_url": "https://www.mehrnews.com/rss/",
-      "enabled": true,
-      "trusted": false,
-      "category": "sports",
-      "sports_only": true,
-      "language": "fa",
-      "notes": "Mehr News Agency RSS feed. Mixed-category feed; retain the sports-topic gate."
-    },
-    {
-      "id": "khabaronline_all_news",
-      "name": "خبرآنلاین",
-      "feed_url": "https://www.khabaronline.ir/rss",
-      "enabled": true,
-      "trusted": false,
-      "category": "sports",
-      "sports_only": true,
-      "language": "fa",
-      "notes": "Khabar Online RSS feed. Mixed-category feed; retain the sports-topic gate."
+      "notes": "Mixed-category feed. Disabled until a dedicated sports RSS endpoint is verified; do not use as a primary sports source."
     }
   ],
-  "note": "YJC has been removed. Only established Persian news agencies/publications are configured. These endpoints are mixed-category RSS feeds, not dedicated sports feeds; sports_only remains enabled to prevent non-sports stories entering the sports pipeline. Sources remain untrusted for scoring until live runner validation and editorial verification are complete. Publishing remains disabled."
+  "note": "Primary collection uses dedicated sports RSS feeds only. YJC is removed. Mixed-category ISNA is retained disabled pending discovery of its official sports feed. sports_only is false only for feeds explicitly dedicated to the sports service; all sources remain untrusted for scoring until repeated live validation and editorial review. Publishing remains disabled."
 }
