@@ -23,6 +23,10 @@ concurrency:
 jobs:
   cycle:
     runs-on: ubuntu-latest
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      PUBLISH_ENABLED: "false"
     timeout-minutes: 4
     steps:
       - uses: actions/checkout@v4
@@ -32,9 +36,7 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - name: Validate Telegram credentials and channel permissions (read-only)
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        if: ${{ env.PUBLISH_ENABLED == 'true' }}
         run: |
           set -euo pipefail
           if [ -z "${TELEGRAM_BOT_TOKEN}" ] || [ -z "${TELEGRAM_CHAT_ID}" ]; then
@@ -48,11 +50,7 @@ jobs:
           printf '%s' "$member" | python -c 'import json,sys; d=json.load(sys.stdin); assert d.get("ok") is True, d.get("description", "getChatMember failed"); m=d["result"]; assert m.get("status") == "administrator", "Bot is not an administrator"; assert m.get("can_post_messages") is True, "Bot lacks can_post_messages permission"'
           echo "Telegram bot authenticated: @$bot_username"
           echo "Telegram channel access verified: administrator with can_post_messages=true"
-      - name: Safe collection cycle (publishing disabled)
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          PUBLISH_ENABLED: "false"
+      - name: Collection and optional publishing cycle
         run: |
           set -o pipefail
           python -m sports_world | tee diagnostics.json
