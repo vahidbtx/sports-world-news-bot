@@ -50,3 +50,17 @@ def test_summary_paragraphs_are_separated_and_prefixed():
     rendered = format_post(article)
 
     assert "🔹 پاراگراف اول\n\n🔹 پاراگراف دوم" in rendered
+
+def test_repeated_summary_sentence_is_rendered_once():
+    sentence = "مارکو باکیچ هنوز با مدیران پرسپولیس برای فسخ قرارداد به توافق نرسیده است."
+    article = Article(
+        "گره در فسخ قرارداد باکیچ با پرسپولیس",
+        "https://example.com/news",
+        "src",
+        datetime.now(timezone.utc),
+        summary=f"{sentence} {sentence}",
+    )
+
+    rendered = format_post(article)
+
+    assert rendered.count(sentence) == 1
