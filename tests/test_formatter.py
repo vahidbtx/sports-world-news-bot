@@ -18,7 +18,8 @@ def test_persian_post_uses_bold_quoted_newspaper_title_and_channel_signature():
 
     assert rendered.startswith("📰 <b>«عنوان خبر»</b>")
     assert "🔹 شرح خبر" in rendered
-    assert "🔔 دنیای ورزش | @donyaye_varzesh24" in rendered
+    assert "⚽ دنیای ورزش | @donyaye_varzesh24" in rendered
+    assert "🔔 دنیای ورزش" not in rendered
 
 
 def test_post_does_not_expose_source_url_or_source_name():
