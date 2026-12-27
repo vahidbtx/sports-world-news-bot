@@ -1,17 +1,6 @@
 {
   "sources": [
     {
-      "id": "tarafdari_sports",
-      "name": "طرفداری",
-      "feed_url": "https://www.tarafdari.com/category/all/all/feed.xml",
-      "enabled": true,
-      "trusted": true,
-      "category": "sports",
-      "sports_only": false,
-      "language": "fa",
-      "notes": "Dedicated Persian sports media feed. This replaces all previous general-news and agency sources; validate live retrieval in GitHub Actions."
-    },
-    {
       "id": "khabarvarzeshi_sports",
       "name": "خبر ورزشی",
       "feed_url": "https://www.khabarvarzeshi.com/rss",
@@ -20,8 +9,8 @@
       "category": "sports",
       "sports_only": false,
       "language": "fa",
-      "notes": "Dedicated sports news publication RSS feed. This replaces all previous general-news and agency sources; validate live retrieval in GitHub Actions."
+      "notes": "Dedicated sports news publication RSS feed. Successfully fetched by GitHub Actions runner; 30 entries collected in the latest run, with 3 passing the current priority threshold."
     }
   ],
-  "note": "ONLY specialist sports publications are configured. All previous sources have been removed from active configuration, including YJC, Tasnim, Mehr, Khabar Online, and ISNA. No general-purpose news agency feed is permitted. sports_only is false because both configured publishers are sports-focused. Collection only; publishing remains disabled pending validation."
+  "note": "ONLY specialist sports publications are permitted. All previous general-news agencies and the unresponsive Tarafdari RSS endpoint have been removed. IPNA is a verified specialist sports newsroom, but no official RSS endpoint has yet been confirmed; do not guess one. Collection only; publishing remains disabled."
 }
