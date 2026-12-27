@@ -82,3 +82,18 @@ def test_html_special_characters_are_escaped():
     assert "📰 <b>«خبر &lt;ویژه&gt; &amp; مهم»</b>" in rendered
     assert "5 &lt; 6" in rendered
     assert "A &amp; B" in rendered
+
+
+def test_image_marker_is_never_added_to_the_headline():
+    article = Article(
+        "عنوان خبر + تصویر",
+        "https://example.com/news",
+        "src",
+        datetime.now(timezone.utc),
+        summary="شرح خبر",
+    )
+
+    rendered = format_post(article)
+
+    assert "📰 <b>«عنوان خبر»</b>" in rendered
+    assert "+ تصویر" not in rendered
