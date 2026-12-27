@@ -1,0 +1,93 @@
+from __future__ import annotations
+
+import asyncio
+import io
+import ipaddress
+import socket
+from urllib.parse import urlsplit
+
+import httpx
+from PIL import Image, UnidentifiedImageError
+
+
+MAX_IMAGE_BYTES = 8 * 1024 * 1024
+MIN_IMAGE_BYTES = 20 * 1024
+MIN_WIDTH = 640
+MIN_HEIGHT = 360
+MAX_PIXELS = 40_000_000
+ALLOWED_FORMATS = {"JPEG", "PNG", "WEBP"}
+
+
+def _public_https_url(url: str) -> bool:
+    try:
+        parsed = urlsplit(url)
+        if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
+            return False
+        host = parsed.hostname.rstrip(".").lower()
+        try:
+            address = ipaddress.ip_address(host)
+            return address.is_global
+        except ValueError:
+            return bool(host and "." in host and host not in {"localhost"})
+    except ValueError:
+        return False
+
+
+def _is_usable_image(data: bytes, content_type: str) -> bool:
+    if not MIN_IMAGE_BYTES <= len(data) <= MAX_IMAGE_BYTES:
+        return False
+    if not content_type.lower().split(";", 1)[0].strip().startswith("image/"):
+        return False
+    try:
+        with Image.open(io.BytesIO(data)) as image:
+            if image.format not in ALLOWED_FORMATS:
+                return False
+            width, height = image.size
+            if width < MIN_WIDTH or height < MIN_HEIGHT:
+                return False
+            if width * height > MAX_PIXELS:
+                return False
+            ratio = width / height
+            if ratio < 0.6 or ratio > 2.4:
+                return False
+            image.verify()
+        return True
+    except (UnidentifiedImageError, OSError, ValueError, Image.DecompressionBombError):
+        return False
+
+
+async def fetch_quality_image(url: str, timeout_seconds: float = 10.0) -> bytes | None:
+    """Fetch only a sufficiently large, decodable image attached to the story."""
+    if not url or not _public_https_url(url):
+        return None
+    try:
+        async with httpx.AsyncClient(
+            timeout=httpx.Timeout(timeout_seconds, connect=timeout_seconds),
+            follow_redirects=True,
+            headers={"User-Agent": "SportsWorldNewsBot/0.1"},
+        ) as client:
+            async with client.stream("GET", url) as response:
+                response.raise_for_status()
+                if not _public_https_url(str(response.url)):
+                    return None
+                content_type = response.headers.get("content-type", "")
+                content_length = response.headers.get("content-length")
+                if content_length:
+                    try:
+                        if int(content_length) > MAX_IMAGE_BYTES:
+                            return None
+                    except ValueError:
+                        return None
+                chunks: list[bytes] = []
+                total = 0
+                async for chunk in response.aiter_bytes():
+                    total += len(chunk)
+                    if total > MAX_IMAGE_BYTES:
+                        return None
+                    chunks.append(chunk)
+        data = b"".join(chunks)
+        if _is_usable_image(data, content_type):
+            return data
+    except (httpx.HTTPError, OSError, ValueError, asyncio.TimeoutError):
+        return None
+    return None
