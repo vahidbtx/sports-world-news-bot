@@ -116,7 +116,7 @@ def test_successful_send_records_message_and_removes_pending(tmp_path):
     assert result["published"] == 1
     assert result["publish_uncertain"] == 0
     assert len(publisher.messages) == 1
-    assert publisher.messages[0].startswith("📰 قهرمانی تاریخی تیم ملی")
+    assert publisher.messages[0].startswith("📰 <b>«قهرمانی تاریخی تیم ملی»</b>")
     assert "https://example.com" not in publisher.messages[0]
     assert saved["pending"] == []
     assert article.url in saved["published_urls"]
