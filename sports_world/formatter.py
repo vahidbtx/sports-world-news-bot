@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import html
 import re
 
 from sports_world.models import Article
@@ -11,7 +12,7 @@ def _clean_summary(summary: str) -> list[str]:
         paragraph = " ".join(raw_paragraph.split())
         if not paragraph:
             continue
-        sentences = re.split(r"(?<=[.!؟])\s+", paragraph)
+        sentences = re.split(r"(?<=[.!؟])\\s+", paragraph)
         unique_sentences: list[str] = []
         for sentence in sentences:
             sentence = sentence.strip()
@@ -24,15 +25,17 @@ def _clean_summary(summary: str) -> list[str]:
 
 
 def format_post(article: Article) -> str:
-    """Render a Persian sports-news post without exposing the source URL."""
-    title = article.title.strip()
+    """Render a Persian sports-news post with a quoted, bold title."""
+    title = html.escape(article.title.strip())
     paragraphs = _clean_summary(article.summary)
-    summary = "\n\n".join(f"🔹 {paragraph}" for paragraph in paragraphs)
+    summary = "\\n\\n".join(
+        f"🔹 {html.escape(paragraph)}" for paragraph in paragraphs
+    )
     if not summary:
         summary = "🔹 جزئیات تکمیلی این خبر در حال بررسی است."
 
     return (
-        f"📰 {title}\n\n"
-        f"{summary}\n\n"
+        f"📰 <b>«{title}»</b>\\n\\n"
+        f"{summary}\\n\\n"
         f"🔔 دنیای ورزش | @donyaye_varzesh24"
     )
