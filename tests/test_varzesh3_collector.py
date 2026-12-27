@@ -30,3 +30,16 @@ def test_varzesh3_listing_rejects_items_without_reliable_relative_time():
     <p>شرح خبر</p>
     """
     assert parse_varzesh3_listing(html, now=datetime(2026, 12, 27, tzinfo=timezone.utc)) == []
+
+
+
+def test_varzesh3_parser_accepts_absolute_article_urls_from_official_host():
+    now = datetime(2026, 12, 27, 18, 0, tzinfo=timezone.utc)
+    html = """
+    <span>۱۰ دقیقه پیش</span>
+    <a href="https://www.varzesh3.ir/news/2455004/absolute-story">عنوان خبر</a>
+    <p>شرح کوتاه خبر</p>
+    """
+    articles = parse_varzesh3_listing(html, now=now)
+    assert len(articles) == 1
+    assert articles[0].url == "https://varzesh3.ir/news/2455004/absolute-story"
