@@ -47,7 +47,10 @@ class RSSCollector:
             published_at = entry_datetime(entry)
             if not title or not link or published_at is None:
                 continue
-            articles.append(Article(title=title, url=link, source_id=source["id"],
-                source_name=source.get("name", source["id"]), category=source.get("category", "other"),
-                published_at=published_at, summary=str(entry.get("summary", "")).strip()))
+            try:
+                articles.append(Article(title=title, url=link, source_id=source["id"],
+                    source_name=source.get("name", source["id"]), category=source.get("category", "other"),
+                    published_at=published_at, summary=str(entry.get("summary", "")).strip()))
+            except (KeyError, TypeError, ValueError):
+                continue
         return articles
