@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any
 
 from sports_world.collector import RSSCollector
+from sports_world.classification import is_sports_article
 from sports_world.dedup import is_duplicate, story_fingerprint
 from sports_world.models import Article
 from sports_world.scoring import score_article
@@ -69,6 +70,7 @@ async def run_cycle(
         "eligible": 0,
         "duplicates": 0,
         "rejected_old_or_future": 0,
+        "rejected_non_sports": 0,
         "rejected_below_score": 0,
         "pending_added": 0,
         "publishing": "disabled_in_collection_stage",
@@ -103,6 +105,10 @@ async def run_cycle(
             source_result["collected"] = len(articles)
             diagnostics["collected"] += len(articles)
             for article in articles:
+                if source.get("sports_only") is True and not is_sports_article(article.title, article.summary):
+                    diagnostics["rejected_non_sports"] += 1
+                    continue
+
                 age = clock - article.published_at
                 if age < timedelta(minutes=-5) or age > timedelta(hours=settings.max_article_age_hours):
                     diagnostics["rejected_old_or_future"] += 1
