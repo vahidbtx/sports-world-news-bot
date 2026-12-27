@@ -65,6 +65,10 @@ async def _publish_pending(
     diagnostics["published"] = 0
     diagnostics["publish_uncertain"] = 0
     diagnostics["publish_skipped"] = 0
+    diagnostics["published_with_image"] = 0
+    diagnostics["published_text_only"] = 0
+    diagnostics["image_candidates"] = 0
+    diagnostics["image_rejected_or_unavailable"] = 0
 
     if publisher is None:
         if not settings.telegram_bot_token or not settings.telegram_chat_id:
@@ -135,10 +139,14 @@ async def _publish_pending(
 
         post_text = format_post(article)
         image_bytes = None
-        if article.image_url and len(post_text) <= 1024:
-            image_bytes = await fetch_quality_image(
-                article.image_url, settings.request_timeout_seconds
-            )
+        if article.image_url:
+            diagnostics["image_candidates"] += 1
+            if len(post_text) <= 1024:
+                image_bytes = await fetch_quality_image(
+                    article.image_url, settings.request_timeout_seconds
+                )
+            if image_bytes is None:
+                diagnostics["image_rejected_or_unavailable"] += 1
 
         store.mark_sending(state, article)
         diagnostics["publish_attempted"] += 1
@@ -146,10 +154,10 @@ async def _publish_pending(
             send_photo = getattr(publisher, "send_photo", None)
             if image_bytes is not None and callable(send_photo):
                 message_id = await send_photo(image_bytes, post_text)
-                diagnostics["published_with_image"] = diagnostics.get("published_with_image", 0) + 1
+                diagnostics["published_with_image"] += 1
             else:
                 message_id = await publisher.send_message(post_text)
-                diagnostics["published_text_only"] = diagnostics.get("published_text_only", 0) + 1
+                diagnostics["published_text_only"] += 1
         except Exception as exc:
             # A timeout or transport failure can happen after Telegram accepted
             # the message. Never retry automatically: doing so can duplicate it.
