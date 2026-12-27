@@ -275,7 +275,8 @@ def test_validated_image_is_sent_with_caption_and_recorded_once(tmp_path, monkey
     assert result["published"] == 1
     assert result["published_with_image"] == 1
     assert result["published_text_only"] == 0
-    assert publisher.photos == [(b"validated-jpeg-bytes", publisher.photos[0][1])]
+    assert len(publisher.photos) == 1
+    assert publisher.photos[0][0] == b"validated-jpeg-bytes"
     assert publisher.photos[0][1].startswith("📰 <b>«قهرمانی تاریخی تیم ملی»</b>")
     assert saved["pending"] == []
     assert saved["send_journal"][article.url]["telegram_message_id"] == 654
