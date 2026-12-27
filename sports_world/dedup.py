@@ -3,13 +3,14 @@ from __future__ import annotations
 import hashlib
 import re
 import unicodedata
+
 from sports_world.models import Article
 
 
 def normalize_title(value: str) -> str:
     value = unicodedata.normalize("NFKC", value).lower()
     value = value.replace("ي", "ی").replace("ك", "ک")
-    value = re.sub(r"[^\\w\\s]", " ", value, flags=re.UNICODE)
+    value = re.sub(r"[^\w\s]", " ", value, flags=re.UNICODE)
     return " ".join(value.split())
 
 
