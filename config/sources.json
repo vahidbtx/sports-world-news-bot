@@ -31,13 +31,13 @@
         "khabarvarzeshi.com",
         "varzesh3.ir"
       ],
-      "enabled": true,
+      "enabled": false,
       "trusted": false,
       "category": "sports",
       "sports_only": false,
       "language": "fa",
-      "notes": "Discovery-only aggregator using the publisher-documented SPORT RSS endpoint. Original article links are accepted only from the explicit specialist publisher allowlist; current live runner returned zero accepted entries, so this source is not counted as operational yet."
+      "notes": "Disabled pending successful live validation. Parseek documents this SPORT RSS endpoint, but GitHub Actions received zero accepted original-publisher links using both HTTPS and the documented HTTP URL. Do not treat it as operational until it yields verified links from the specialist allowlist."
     }
   ],
-  "note": "All enabled source entries must pass the multi-sport relevance classifier. Parseek is discovery-only; original publisher must match the explicit specialist allowlist. Publishing remains disabled."
+  "note": "Operational sources: verified specialist sports publications only. Varzesh3 is collected from its official HTML news listing with sports-topic filtering. Parseek remains disabled until its discovery feed yields verifiable original links from approved publishers. Publishing remains disabled."
 }
