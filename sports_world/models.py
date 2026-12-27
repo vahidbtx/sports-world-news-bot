@@ -24,6 +24,7 @@ class Article:
     category: str = "other"
     source_name: str = ""
     score: int = 0
+    image_url: str = ""
 
     def __post_init__(self) -> None:
         self.title = " ".join(self.title.split())
