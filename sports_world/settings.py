@@ -26,7 +26,7 @@ class Settings:
 
     @classmethod
     def from_env(cls) -> "Settings":
-        score = int(os.getenv("MIN_PUBLISH_SCORE", "60"))
+        score = int(os.getenv("MIN_PUBLISH_SCORE", "40"))
         age = int(os.getenv("MAX_ARTICLE_AGE_HOURS", "18"))
         timeout = float(os.getenv("REQUEST_TIMEOUT_SECONDS", "25"))
         if not 0 <= score <= 100 or age <= 0 or timeout <= 0:
