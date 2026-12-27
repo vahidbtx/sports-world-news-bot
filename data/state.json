@@ -342,14 +342,30 @@
   "launch_initialized": true,
   "launch_initialized_at": "2026-12-27T18:24:37.779516+00:00",
   "pending": [],
-  "published_fingerprints": [],
-  "published_stories": [],
-  "published_urls": [],
+  "published_fingerprints": [
+    "2abd87c7941a74a03d458161be434c5e30ebfcd29f36d1166fa12fc0755e5e29"
+  ],
+  "published_stories": [
+    {
+      "published_at": "2026-12-27T18:24:20.813402+00:00",
+      "title": "بعد از ۷۵۶ روز: رشفورد برای یونایتد گل زد!",
+      "url": "https://varzesh3.ir/news/2455011/بعد-از-۷۵۶-روز-رشفورد-برای-یونایتد-گل-زد"
+    }
+  ],
+  "published_urls": [
+    "https://varzesh3.ir/news/2455011/بعد-از-۷۵۶-روز-رشفورد-برای-یونایتد-گل-زد"
+  ],
   "send_journal": {
     "https://varzesh3.ir/news/2455004/حداقل-حقوق-کارمندان-در-سال-۱۴۰۶-اعلام-شد": {
       "reason": "Rejected during source-quality review: not a sports story",
       "status": "expired",
       "updated_at": "2026-12-27T18:07:02.789Z"
+    },
+    "https://varzesh3.ir/news/2455011/بعد-از-۷۵۶-روز-رشفورد-برای-یونایتد-گل-زد": {
+      "fingerprint": "2abd87c7941a74a03d458161be434c5e30ebfcd29f36d1166fa12fc0755e5e29",
+      "sent_at": "2026-12-27T18:26:21.304886+00:00",
+      "status": "sent",
+      "telegram_message_id": 2
     }
   }
 }
