@@ -1,12 +1,52 @@
 from datetime import datetime, timezone
+
 from sports_world.formatter import format_post
 from sports_world.models import Article
 
 
-def test_persian_post_has_required_structure():
-    article = Article("عنوان خبر", "https://example.com/news", "src", datetime.now(timezone.utc),
-        summary="شرح خبر", source_name="منبع معتبر")
+def test_persian_post_uses_newspaper_title_and_channel_signature():
+    article = Article(
+        "عنوان خبر",
+        "https://example.com/news",
+        "src",
+        datetime.now(timezone.utc),
+        summary="شرح خبر",
+        source_name="منبع معتبر",
+    )
+
     rendered = format_post(article)
-    assert rendered.startswith("🔔 عنوان خبر")
+
+    assert rendered.startswith("📰 عنوان خبر")
     assert "🔹 شرح خبر" in rendered
-    assert "دنیای ورزش | @donyaye_varzesh24" in rendered
+    assert "🔔 دنیای ورزش | @donyaye_varzesh24" in rendered
+
+
+def test_post_does_not_expose_source_url_or_source_name():
+    article = Article(
+        "عنوان خبر",
+        "https://example.com/news",
+        "src",
+        datetime.now(timezone.utc),
+        summary="شرح خبر",
+        source_name="منبع محرمانه",
+    )
+
+    rendered = format_post(article)
+
+    assert "https://example.com/news" not in rendered
+    assert "منبع محرمانه" not in rendered
+    assert "🔗" not in rendered
+
+
+def test_summary_paragraphs_are_separated_and_prefixed():
+    article = Article(
+        "عنوان خبر",
+        "https://example.com/news",
+        "src",
+        datetime.now(timezone.utc),
+        summary="پاراگراف اول\n\nپاراگراف دوم",
+    )
+
+    rendered = format_post(article)
+
+    assert "🔹 پاراگراف اول\n\n🔹 پاراگراف دوم" in rendered
