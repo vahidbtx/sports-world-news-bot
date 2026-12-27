@@ -1,14 +1,32 @@
 from __future__ import annotations
 
 import asyncio
-from datetime import datetime, timezone
+import re
+import unicodedata
+from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
+from html.parser import HTMLParser
 from typing import Any
+from urllib.parse import urljoin, urlsplit
 
 import feedparser
 import httpx
 
 from sports_world.models import Article
+
+
+_DOMAIN_NAMES = {
+    "khabarvarzeshi.com": "خبر ورزشی",
+    "varzesh3.ir": "ورزش سه",
+}
+
+
+def _host(url: str) -> str:
+    return (urlsplit(url).hostname or "").lower().removeprefix("www.")
+
+
+def _persian_digits(value: str) -> str:
+    return value.translate(str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩", "01234567890123456789"))
 
 
 def entry_datetime(entry: Any) -> datetime | None:
@@ -67,6 +85,11 @@ class RSSCollector:
         if parsed.bozo and not parsed.entries:
             raise ValueError(f"Invalid feed: {source['id']}")
 
+        allowed_domains = {
+            str(domain).lower().removeprefix("www.")
+            for domain in source.get("allowed_domains", [])
+            if isinstance(domain, str) and domain.strip()
+        }
         articles: list[Article] = []
         for entry in parsed.entries:
             title = str(entry.get("title", "")).strip()
@@ -74,13 +97,19 @@ class RSSCollector:
             published_at = entry_datetime(entry)
             if not title or not link or published_at is None:
                 continue
+            host = _host(link)
+            if allowed_domains and host not in allowed_domains:
+                continue
+            if allowed_domains and not any(host == domain or host.endswith("." + domain) for domain in allowed_domains):
+                continue
+            publisher_name = _DOMAIN_NAMES.get(host, host) if allowed_domains else source.get("name", source["id"])
             try:
                 articles.append(
                     Article(
                         title=title,
                         url=link,
                         source_id=source["id"],
-                        source_name=source.get("name", source["id"]),
+                        source_name=publisher_name,
                         category=source.get("category", "other"),
                         published_at=published_at,
                         summary=str(entry.get("summary", "")).strip(),
@@ -89,3 +118,127 @@ class RSSCollector:
             except (KeyError, TypeError, ValueError):
                 continue
         return articles
+
+
+class _Varzesh3ListingParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.items: list[dict[str, str]] = []
+        self.current: dict[str, str] | None = None
+        self.text_tail = ""
+
+    def _finish(self) -> None:
+        if self.current is not None:
+            self.current["summary"] = " ".join(self.current.get("summary", "").split())
+            self.items.append(self.current)
+            self.current = None
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag.lower() != "a":
+            return
+        attrs_map = dict(attrs)
+        href = attrs_map.get("href") or ""
+        if self.current is not None:
+            self._finish()
+        if re.match(r"^/news/\d+/", href):
+            self.current = {
+                "url": href,
+                "title": "",
+                "summary": "",
+                "relative_time": self.text_tail[-120:],
+            }
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag.lower() == "a" and self.current is not None:
+            self.current["anchor_closed"] = "1"
+
+    def handle_data(self, data: str) -> None:
+        clean = " ".join(data.split())
+        if not clean:
+            return
+        if self.current is not None:
+            if self.current.get("anchor_closed") == "1":
+                self.current["summary"] += " " + clean
+            else:
+                self.current["title"] += " " + clean
+        self.text_tail = (self.text_tail + " " + clean)[-300:]
+
+    def close(self) -> None:
+        super().close()
+        self._finish()
+
+
+def parse_varzesh3_listing(
+    html: str,
+    now: datetime | None = None,
+    base_url: str = "https://www.varzesh3.ir/news",
+) -> list[Article]:
+    clock = now or datetime.now(timezone.utc)
+    if clock.tzinfo is None:
+        raise ValueError("Listing clock must be timezone-aware")
+    clock = clock.astimezone(timezone.utc)
+    parser = _Varzesh3ListingParser()
+    parser.feed(html)
+    parser.close()
+    articles: list[Article] = []
+    for item in parser.items:
+        title = " ".join(item.get("title", "").split())
+        summary = " ".join(item.get("summary", "").split())
+        relative = _persian_digits(item.get("relative_time", ""))
+        match = re.search(r"(\d+)\s*(دقیقه|ساعت|روز)\s*پیش", relative)
+        if not title or not match:
+            continue
+        amount = int(match.group(1))
+        unit = match.group(2)
+        delta = {
+            "دقیقه": timedelta(minutes=amount),
+            "ساعت": timedelta(hours=amount),
+            "روز": timedelta(days=amount),
+        }[unit]
+        published_at = clock - delta
+        try:
+            articles.append(Article(
+                title=title,
+                url=urljoin(base_url, item["url"]),
+                source_id="varzesh3_news",
+                source_name="ورزش سه",
+                published_at=published_at,
+                summary=summary[:1200],
+                category="sports",
+            ))
+        except (KeyError, TypeError, ValueError):
+            continue
+    return articles
+
+
+class Varzesh3HTMLCollector:
+    def __init__(self, timeout_seconds: float = 25.0) -> None:
+        if timeout_seconds <= 0:
+            raise ValueError("Timeout must be positive")
+        self.timeout_seconds = timeout_seconds
+
+    async def collect(self, source: dict[str, Any]) -> list[Article]:
+        url = str(source.get("listing_url", "https://www.varzesh3.ir/news"))
+        if _host(url) != "varzesh3.ir":
+            raise ValueError("Varzesh3 collector only accepts the official varzesh3.ir host")
+        async with httpx.AsyncClient(
+            timeout=httpx.Timeout(self.timeout_seconds, connect=self.timeout_seconds),
+            follow_redirects=True,
+            headers={"User-Agent": "Mozilla/5.0 (compatible; SportsWorldNewsBot/0.1)"},
+        ) as client:
+            response = await client.get(url)
+            response.raise_for_status()
+        if _host(str(response.url)) != "varzesh3.ir":
+            raise ValueError("Varzesh3 listing redirected outside the official domain")
+        return parse_varzesh3_listing(response.text, base_url=str(response.url))
+
+
+class CompositeCollector:
+    def __init__(self, timeout_seconds: float = 25.0) -> None:
+        self.rss = RSSCollector(timeout_seconds)
+        self.varzesh3 = Varzesh3HTMLCollector(timeout_seconds)
+
+    async def collect(self, source: dict[str, Any]) -> list[Article]:
+        if source.get("collector_type") == "varzesh3_html":
+            return await self.varzesh3.collect(source)
+        return await self.rss.collect(source)
