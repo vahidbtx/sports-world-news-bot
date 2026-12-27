@@ -50,6 +50,44 @@ def entry_datetime(entry: Any) -> datetime | None:
     return None
 
 
+def _entry_image_url(entry: Any) -> str:
+    """Return an image explicitly attached to this RSS item, if present."""
+    candidates: list[tuple[int, str]] = []
+    for media in entry.get("media_content", []) or []:
+        if not isinstance(media, dict):
+            continue
+        media_type = str(media.get("type", "")).lower()
+        url = str(media.get("url", "")).strip()
+        if url and (media_type.startswith("image/") or not media_type):
+            try:
+                width = int(media.get("width", 0) or 0)
+                height = int(media.get("height", 0) or 0)
+            except (TypeError, ValueError):
+                width = height = 0
+            candidates.append((width * height, url))
+    for media in entry.get("media_thumbnail", []) or []:
+        if isinstance(media, dict):
+            url = str(media.get("url", "")).strip()
+            if url:
+                candidates.append((0, url))
+    for enclosure in entry.get("enclosures", []) or []:
+        if isinstance(enclosure, dict):
+            media_type = str(enclosure.get("type", "")).lower()
+            url = str(enclosure.get("href", enclosure.get("url", ""))).strip()
+            if url and media_type.startswith("image/"):
+                candidates.append((0, url))
+    for link in entry.get("links", []) or []:
+        if isinstance(link, dict):
+            media_type = str(link.get("type", "")).lower()
+            url = str(link.get("href", "")).strip()
+            if url and media_type.startswith("image/"):
+                candidates.append((0, url))
+    if not candidates:
+        return ""
+    candidates.sort(key=lambda item: item[0], reverse=True)
+    return candidates[0][1]
+
+
 class RSSCollector:
     def __init__(self, timeout_seconds: float = 25.0, retries: int = 1) -> None:
         if timeout_seconds <= 0 or retries < 0:
@@ -113,6 +151,7 @@ class RSSCollector:
                         category=source.get("category", "other"),
                         published_at=published_at,
                         summary=str(entry.get("summary", "")).strip(),
+                        image_url=_entry_image_url(entry),
                     )
                 )
             except (KeyError, TypeError, ValueError):
