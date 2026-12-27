@@ -144,7 +144,7 @@ class _Varzesh3ListingParser(HTMLParser):
         parsed_url = urlsplit(absolute_url)
         if (
             _host(absolute_url) == "varzesh3.ir"
-            and re.match(r"^/news/\\d+/", parsed_url.path)
+            and re.match(r"^/news/[0-9]+/", parsed_url.path)
         ):
             self.current = {
                 "url": absolute_url,
