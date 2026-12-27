@@ -93,11 +93,14 @@ async def _publish_pending(
             diagnostics["publish_skipped"] += 1
             continue
         fingerprint = str(record.get("fingerprint", ""))
+        if not url:
+            diagnostics["publish_skipped"] += 1
+            continue
         if (
-            not url
-            or url in set(state["published_urls"])
+            url in set(state["published_urls"])
             or (fingerprint and fingerprint in set(state["published_fingerprints"]))
         ):
+            store.mark_expired(state, url, "Story was already published")
             diagnostics["publish_skipped"] += 1
             continue
 
