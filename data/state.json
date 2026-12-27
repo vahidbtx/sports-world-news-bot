@@ -341,7 +341,32 @@
   ],
   "launch_initialized": true,
   "launch_initialized_at": "2026-12-27T18:24:37.779516+00:00",
-  "pending": [],
+  "pending": [
+    {
+      "category": "sports",
+      "fingerprint": "9d3142eeb693ca627575f7184f804b82a40c286fcc47a862418c50d8058f28b7",
+      "image_url": "",
+      "published_at": "2026-12-27T20:27:28.166885+00:00",
+      "score": 64,
+      "source_id": "varzesh3_news",
+      "source_name": "ورزش سه",
+      "summary": "الیور گلاسنر، سرمربی ناتینگهام فارست، پس از شکست ۲-۰ تیمش در لیگ برتر مقابل منچستریونایتدِ بحران‌زده، خودش را مقصر اصلی این ناکامی دانست. الیور گلاسنر، سرمربی ناتینگهام فارست، پس از شکست ۲-۰ تیمش در لیگ برتر مقابل منچستریونایتدِ بحران‌زده، خودش را مقصر اصلی این ناکامی دانست.",
+      "title": "از خودم متنفرم که به منچستریونایتد باختیم",
+      "url": "https://varzesh3.ir/news/2455036/از-خودم-متنفرم-که-به-منچستریونایتد-باختیم"
+    },
+    {
+      "category": "sports",
+      "fingerprint": "99c02964f022e45236327a8ec661d8fd44eb9d906641762c01158737fcfbd6a4",
+      "image_url": "",
+      "published_at": "2026-12-27T20:27:28.166885+00:00",
+      "score": 64,
+      "source_id": "varzesh3_news",
+      "source_name": "ورزش سه",
+      "summary": "سرمربی نفت و گاز گچساران پس از شکست خانگی برابر نفت اهواز و کنار رفتن از جام حذفی، در رختکن از شاگردانش خداحافظی کرد. سرمربی نفت و گاز گچساران پس از شکست خانگی برابر نفت اهواز و کنار رفتن از جام حذفی، در رختکن از شاگردانش خداحافظی کرد. مشاهده بیشتر",
+      "title": "پایان غیرمنتظره کار مرفاوی در نفت و گاز",
+      "url": "https://varzesh3.ir/news/2455034/پایان-غیرمنتظره-کار-مرفاوی-در-نفت-و-گاز"
+    }
+  ],
   "published_fingerprints": [
     "2abd87c7941a74a03d458161be434c5e30ebfcd29f36d1166fa12fc0755e5e29",
     "8b6701e3dfbce565777b0066769e784ab4ca67c9395329374cd8f26d2e3c3f0c",
@@ -384,7 +409,27 @@
     "e7e998019888298f96cf8db8f1fd26faa0a580dbac8c66952a71109f5d850146",
     "6541faea6dd79083a53ceab0da397108f245fde3c91e733bdd8ed25678713e4c",
     "4098f399872185b30d7158e54023cfa84a3327acf39e2660f6971482bc60f8e7",
-    "243b1ac8d7ad62b187cc7ba9cad3b5f99c6880535edbb967e91b30284cae9922"
+    "243b1ac8d7ad62b187cc7ba9cad3b5f99c6880535edbb967e91b30284cae9922",
+    "1c583a3e17164b8c1d9c8977f2381a5d67ff1b7e895262d2926f8513e824491d",
+    "dc015523844712d421532ee9842753334a0c8b68521da6f9c510fbbc1cf328aa",
+    "174ffde1566f65257ba610e20253a2aa67e59396f73a230ce6cc34dde3b3ab30",
+    "a5760a02835461bc6eefbc948ed58b8f3e44b6d6e2dfecbe1cbd1aab8e35aeb0",
+    "b450fac15dfdb2e307f3bdbcc1f2805356e7634e7bb26442091a11e60bf7bef5",
+    "b99782e2082ec349ab8e3e1503e9a105264b4120e6aa20fd841c5a0d72d15a78",
+    "a20f6f41996dbbbddc4250afed9a857f2dd465b739ced103223cf8f45062f3b5",
+    "59b59cb60944bdfbb43439ac38ff48e81e60f6002815cad3dcd92c86fb1ba945",
+    "a7fcad5f875277f4eb356146cb32da98cfcb63f0ad004339871ddee913ed7e2e",
+    "68e102a5946b0f5c8715ef8e004c185013e7a5ca598d430d9bff6158f876412f",
+    "c76e528a4ef8114bebcca84a72c628c253ad3ff95b4f937dc01a9c582df1b823",
+    "14306397dde63fc1174cdf2e18ddbe604315eac27102fd071396afe6e7b92abf",
+    "f9cd9d574ce57418942d262ca75067dd3b4043859acd333d4ea5a15c58713907",
+    "a1ddd456a34a1bf3ea3770114f3bba1c7f55d208324496b8e8429848c1202801",
+    "ab224b4de7962cedaf62a5c12ea9412e0794269d57ab95684d27fdc553ec837e",
+    "9723e14ed26e6d75f84a6c98faf71783c55edfc105d12ac0f9c89014cc6dee8f",
+    "b1ca26646717d1bd98b829e3f51c69552126c691e540b399656e64e130e52dc3",
+    "f8ca32856c9e120d3b0c2416e7b4d286424f22ae81bbd75f6375b4aacf4b8f1a",
+    "0ee63e6ae8a7840591c1c23d17b7e43d5f6e6084c97d0c9a5073017bc32c1b4a",
+    "65e22eb8c49d89740a93c8d5da1911c3b248d6f7e3223c3a59cef2b237381c12"
   ],
   "published_stories": [
     {
@@ -596,6 +641,106 @@
       "published_at": "2026-12-27T18:33:56.087276+00:00",
       "title": "ترکیب پالاس-آرسنال | آرتتا مقابل قعرنشینان",
       "url": "https://varzesh3.ir/news/2455008/ترکیب-پالاس-آرسنال-آرتتا-مقابل-قعرنشینان"
+    },
+    {
+      "published_at": "2026-12-27T21:00:00+00:00",
+      "title": "سردار آزمون هوا شد؟/ روزنامه خبرورزشی دوشنبه را ببینید",
+      "url": "https://khabarvarzeshi.com/news/567898/%D8%B1%D9%88%D8%B2%D9%86%D8%A7%D9%85%D9%87-%D8%AE%D8%A8%D8%B1%D9%88%D8%B1%D8%B2%D8%B4%DB%8C-%D8%AF%D9%88%D8%B4%D9%86%D8%A8%D9%87-%DB%B7-%D8%AF%DB%8C-%DB%B1%DB%B4%DB%B0%DB%B5"
+    },
+    {
+      "published_at": "2026-12-27T20:53:10+00:00",
+      "title": "کریستال پالاس ۱ - آرسنال ۱/ زخم عقاب بر بدن توپچی‌ها",
+      "url": "https://khabarvarzeshi.com/news/567896/%D8%AA%D9%88%D9%82%D9%81-%D8%BA%DB%8C%D8%B1%D9%85%D9%86%D8%AA%D8%B8%D8%B1%D9%87-%D8%A2%D8%B1%D8%B3%D9%86%D8%A7%D9%84-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%DA%A9%D8%B1%DB%8C%D8%B3%D8%AA%D8%A7%D9%84-%D9%BE%D8%A7%D9%84%D8%A7%D8%B3"
+    },
+    {
+      "published_at": "2026-12-27T20:05:00+00:00",
+      "title": "خشم آلونسو از ستاره چلسی بعد از پیروزی: باید توضیح بدهد و عذرخواهی کند!",
+      "url": "https://khabarvarzeshi.com/news/567895/%D8%AE%D8%B4%D9%85-%D8%A2%D9%84%D9%88%D9%86%D8%B3%D9%88-%D8%A7%D8%B2-%D8%B3%D8%AA%D8%A7%D8%B1%D9%87-%DA%86%D9%84%D8%B3%DB%8C-%D8%A8%D8%B9%D8%AF-%D8%A7%D8%B2-%D9%BE%DB%8C%D8%B1%D9%88%D8%B2%DB%8C"
+    },
+    {
+      "published_at": "2026-12-27T20:01:00+00:00",
+      "title": "ویدیو| خلاصه بازی النصر عربستان ۱ - الوصل امارات ۲/ درخشش طارمی",
+      "url": "https://khabarvarzeshi.com/news/567894/%D9%88%DB%8C%D8%AF%DB%8C%D9%88-%D8%AE%D9%84%D8%A7%D8%B5%D9%87-%D8%A8%D8%A7%D8%B2%DB%8C-%D8%A7%D9%84%D9%86%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B5%D9%84"
+    },
+    {
+      "published_at": "2026-12-27T19:56:00+00:00",
+      "title": "ویدیو| خلاصه بازی منچستریونایتد ۲ - ناتینگام فارست ۰/ هدیه کریسمس",
+      "url": "https://khabarvarzeshi.com/news/567817/%D9%88%DB%8C%D8%AF%DB%8C%D9%88-%D8%AE%D9%84%D8%A7%D8%B5%D9%87-%D8%A8%D8%A7%D8%B2%DB%8C-%D9%85%D9%86%DA%86%D8%B3%D8%AA%D8%B1%DB%8C%D9%88%D9%86%D8%A7%DB%8C%D8%AA%D8%AF-%D9%86%D8%A7%D8%AA%DB%8C%D9%86%DA%AF%D8%A7%D9%85-%D9%81%D8%A7%D8%B1%D8%B3%D8%AA"
+    },
+    {
+      "published_at": "2026-12-27T19:41:00+00:00",
+      "title": "ماتزاری بعد گاریدو؛ اخراج زودهنگام، وجه اشتراک مربیان مدنظر استقلال و پرسپولیس!",
+      "url": "https://khabarvarzeshi.com/news/567873/%D9%85%D8%A7%D8%AA%D8%B2%D8%A7%D8%B1%DB%8C-%D8%A8%D8%B9%D8%AF-%DA%AF%D8%A7%D8%B1%DB%8C%D8%AF%D9%88-%D8%A7%D8%AE%D8%B1%D8%A7%D8%AC-%D8%B2%D9%88%D8%AF%D9%87%D9%86%DA%AF%D8%A7%D9%85-%D9%88%D8%AC%D9%87-%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%DA%A9-%D9%85%D8%B1%D8%A8%DB%8C%D8%A7%D9%86-%D9%85%D8%AF%D9%86%D8%B8%D8%B1-%D8%A7%D8%B3%D8%AA%D9%82%D9%84%D8%A7%D9%84"
+    },
+    {
+      "published_at": "2026-12-27T21:16:28.166885+00:00",
+      "title": "فرصت استقلال و تراکتور برای عبور از پرسپولیس",
+      "url": "https://varzesh3.ir/news/2455060/فرصت-استقلال-و-تراکتور-برای-عبور-از-پرسپولیس"
+    },
+    {
+      "published_at": "2026-12-27T21:05:28.166885+00:00",
+      "title": "پالاس ۱-۱ آرسنال | آرتتا با داروی خودش تنبیه شد!",
+      "url": "https://varzesh3.ir/news/2455055/پالاس-۱-۱-آرسنال-آرتتا-با-داروی-خودش-تنبیه-شد"
+    },
+    {
+      "published_at": "2026-12-27T21:00:28.166885+00:00",
+      "title": "امیدواری ستاره استقلالی به موفقیت افشین قطبی!",
+      "url": "https://varzesh3.ir/news/2455053/امیدواری-ستاره-استقلالی-به-موفقیت-افشین-قطبی"
+    },
+    {
+      "published_at": "2026-12-27T20:52:28.166885+00:00",
+      "title": "فحاشی به اسطوره منچستریونایتد در الدترافورد!",
+      "url": "https://varzesh3.ir/news/2455052/فحاشی-به-اسطوره-منچستریونایتد-در-الدترافورد"
+    },
+    {
+      "published_at": "2026-12-27T20:50:28.166885+00:00",
+      "title": "پاسخ رد سپاهان به پرسپولیس برای عارف",
+      "url": "https://varzesh3.ir/news/2455051/پاسخ-رد-سپاهان-به-پرسپولیس-برای-عارف"
+    },
+    {
+      "published_at": "2026-12-27T20:35:28.166885+00:00",
+      "title": "کاپیتان خیبر: با سری بالا و دلی آرام خداحافظی می‌کنم",
+      "url": "https://varzesh3.ir/news/2455049/کاپیتان-خیبر-با-سری-بالا-و-دلی-آرام-کفش-هایم-را-می-آویزم"
+    },
+    {
+      "published_at": "2026-12-27T20:33:28.166885+00:00",
+      "title": "سرمربی پرسپولیس از دسترس خارج شد!",
+      "url": "https://varzesh3.ir/news/2455048/سرمربی-پرسپولیس-از-دسترس-خارج-شد"
+    },
+    {
+      "published_at": "2026-12-27T20:30:28.166885+00:00",
+      "title": "پولسازی ۶۷۶ میلیاردی باشگاه پرسپولیس!",
+      "url": "https://varzesh3.ir/news/2455047/پولسازی-۶۷۶-میلیاردی-باشگاه-پرسپولیس"
+    },
+    {
+      "published_at": "2026-12-27T20:27:28.166885+00:00",
+      "title": "پایان تلخ باشگاه پله، بکن‌باوئر و اسکندریان!",
+      "url": "https://varzesh3.ir/news/2455045/پایان-تلخ-باشگاه-پله-بکن-باوئر-و-اسکندریان"
+    },
+    {
+      "published_at": "2026-12-27T20:27:28.166885+00:00",
+      "title": "مقایسه عجیب هزینه تیم قهرمان کشتی با فوتبالیست‌ها",
+      "url": "https://varzesh3.ir/news/2455044/مقایسه-عجیب-هزینه-تیم-قهرمان-کشتی-با-فوتبالیست-ها"
+    },
+    {
+      "published_at": "2026-12-27T20:27:28.166885+00:00",
+      "title": "چلسی در کلین‌شیت به ۴۷ سال پیش برگشت!",
+      "url": "https://varzesh3.ir/news/2455043/چلسی-در-کلین-شیت-به-۴۷-سال-پیش-برگشت"
+    },
+    {
+      "published_at": "2026-12-27T20:27:28.166885+00:00",
+      "title": "یک بازیکن فارست خطرناک‌تر از کل منچستریونایتد!",
+      "url": "https://varzesh3.ir/news/2455042/یک-بازیکن-فارست-خطرناک-تر-از-کل-منچستریونایتد"
+    },
+    {
+      "published_at": "2026-12-27T20:27:28.166885+00:00",
+      "title": "هت‌تریک طارمی در آسیا: بهترین شد",
+      "url": "https://varzesh3.ir/news/2455040/هت-تریک-طارمی-در-آسیا-بهترین-شد"
+    },
+    {
+      "published_at": "2026-12-27T20:27:28.166885+00:00",
+      "title": "نیکفر: محرم بهترین گزینه برای سپاهان است",
+      "url": "https://varzesh3.ir/news/2455037/نیکفر-محرم-بهترین-گزینه-برای-سپاهان-است"
     }
   ],
   "published_urls": [
@@ -640,7 +785,27 @@
     "https://varzesh3.ir/news/2455023/استقلال-برای-یک-امضای-بزرگ-دیگر-دست-به-کار-شد",
     "https://varzesh3.ir/news/2455020/قطعی-بهرام-به-استقلال-پیوست",
     "https://varzesh3.ir/news/2455012/دردسر-جدید-پوچتینو-ستاره-یونایتد-مصدوم-شد",
-    "https://varzesh3.ir/news/2455008/ترکیب-پالاس-آرسنال-آرتتا-مقابل-قعرنشینان"
+    "https://varzesh3.ir/news/2455008/ترکیب-پالاس-آرسنال-آرتتا-مقابل-قعرنشینان",
+    "https://khabarvarzeshi.com/news/567898/%D8%B1%D9%88%D8%B2%D9%86%D8%A7%D9%85%D9%87-%D8%AE%D8%A8%D8%B1%D9%88%D8%B1%D8%B2%D8%B4%DB%8C-%D8%AF%D9%88%D8%B4%D9%86%D8%A8%D9%87-%DB%B7-%D8%AF%DB%8C-%DB%B1%DB%B4%DB%B0%DB%B5",
+    "https://khabarvarzeshi.com/news/567896/%D8%AA%D9%88%D9%82%D9%81-%D8%BA%DB%8C%D8%B1%D9%85%D9%86%D8%AA%D8%B8%D8%B1%D9%87-%D8%A2%D8%B1%D8%B3%D9%86%D8%A7%D9%84-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%DA%A9%D8%B1%DB%8C%D8%B3%D8%AA%D8%A7%D9%84-%D9%BE%D8%A7%D9%84%D8%A7%D8%B3",
+    "https://khabarvarzeshi.com/news/567895/%D8%AE%D8%B4%D9%85-%D8%A2%D9%84%D9%88%D9%86%D8%B3%D9%88-%D8%A7%D8%B2-%D8%B3%D8%AA%D8%A7%D8%B1%D9%87-%DA%86%D9%84%D8%B3%DB%8C-%D8%A8%D8%B9%D8%AF-%D8%A7%D8%B2-%D9%BE%DB%8C%D8%B1%D9%88%D8%B2%DB%8C",
+    "https://khabarvarzeshi.com/news/567894/%D9%88%DB%8C%D8%AF%DB%8C%D9%88-%D8%AE%D9%84%D8%A7%D8%B5%D9%87-%D8%A8%D8%A7%D8%B2%DB%8C-%D8%A7%D9%84%D9%86%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B5%D9%84",
+    "https://khabarvarzeshi.com/news/567817/%D9%88%DB%8C%D8%AF%DB%8C%D9%88-%D8%AE%D9%84%D8%A7%D8%B5%D9%87-%D8%A8%D8%A7%D8%B2%DB%8C-%D9%85%D9%86%DA%86%D8%B3%D8%AA%D8%B1%DB%8C%D9%88%D9%86%D8%A7%DB%8C%D8%AA%D8%AF-%D9%86%D8%A7%D8%AA%DB%8C%D9%86%DA%AF%D8%A7%D9%85-%D9%81%D8%A7%D8%B1%D8%B3%D8%AA",
+    "https://khabarvarzeshi.com/news/567873/%D9%85%D8%A7%D8%AA%D8%B2%D8%A7%D8%B1%DB%8C-%D8%A8%D8%B9%D8%AF-%DA%AF%D8%A7%D8%B1%DB%8C%D8%AF%D9%88-%D8%A7%D8%AE%D8%B1%D8%A7%D8%AC-%D8%B2%D9%88%D8%AF%D9%87%D9%86%DA%AF%D8%A7%D9%85-%D9%88%D8%AC%D9%87-%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%DA%A9-%D9%85%D8%B1%D8%A8%DB%8C%D8%A7%D9%86-%D9%85%D8%AF%D9%86%D8%B8%D8%B1-%D8%A7%D8%B3%D8%AA%D9%82%D9%84%D8%A7%D9%84",
+    "https://varzesh3.ir/news/2455060/فرصت-استقلال-و-تراکتور-برای-عبور-از-پرسپولیس",
+    "https://varzesh3.ir/news/2455055/پالاس-۱-۱-آرسنال-آرتتا-با-داروی-خودش-تنبیه-شد",
+    "https://varzesh3.ir/news/2455053/امیدواری-ستاره-استقلالی-به-موفقیت-افشین-قطبی",
+    "https://varzesh3.ir/news/2455052/فحاشی-به-اسطوره-منچستریونایتد-در-الدترافورد",
+    "https://varzesh3.ir/news/2455051/پاسخ-رد-سپاهان-به-پرسپولیس-برای-عارف",
+    "https://varzesh3.ir/news/2455049/کاپیتان-خیبر-با-سری-بالا-و-دلی-آرام-کفش-هایم-را-می-آویزم",
+    "https://varzesh3.ir/news/2455048/سرمربی-پرسپولیس-از-دسترس-خارج-شد",
+    "https://varzesh3.ir/news/2455047/پولسازی-۶۷۶-میلیاردی-باشگاه-پرسپولیس",
+    "https://varzesh3.ir/news/2455045/پایان-تلخ-باشگاه-پله-بکن-باوئر-و-اسکندریان",
+    "https://varzesh3.ir/news/2455044/مقایسه-عجیب-هزینه-تیم-قهرمان-کشتی-با-فوتبالیست-ها",
+    "https://varzesh3.ir/news/2455043/چلسی-در-کلین-شیت-به-۴۷-سال-پیش-برگشت",
+    "https://varzesh3.ir/news/2455042/یک-بازیکن-فارست-خطرناک-تر-از-کل-منچستریونایتد",
+    "https://varzesh3.ir/news/2455040/هت-تریک-طارمی-در-آسیا-بهترین-شد",
+    "https://varzesh3.ir/news/2455037/نیکفر-محرم-بهترین-گزینه-برای-سپاهان-است"
   ],
   "send_journal": {
     "https://khabarvarzeshi.com/news/567802/%D9%86%DA%A9%D9%88%D9%86%D8%A7%D9%85-%DB%B6-%D9%85%D8%A7%D9%87-%D8%A8%D8%B9%D8%AF-%D8%A7%D8%B2-%D9%BE%DB%8C%D9%88%D8%B3%D8%AA%D9%86-%D8%A8%D9%87-%D8%A7%D8%B3%D8%AA%D9%82%D9%84%D8%A7%D9%84-%D9%85%DB%8C-%D8%AE%D9%88%D8%A7%D8%B3%D8%AA%D9%85-%D8%A8%D8%B1%DA%AF%D8%B1%D8%AF%D9%85": {
@@ -672,6 +837,12 @@
       "sent_at": "2026-12-27T19:34:17.736933+00:00",
       "status": "sent",
       "telegram_message_id": 18
+    },
+    "https://khabarvarzeshi.com/news/567817/%D9%88%DB%8C%D8%AF%DB%8C%D9%88-%D8%AE%D9%84%D8%A7%D8%B5%D9%87-%D8%A8%D8%A7%D8%B2%DB%8C-%D9%85%D9%86%DA%86%D8%B3%D8%AA%D8%B1%DB%8C%D9%88%D9%86%D8%A7%DB%8C%D8%AA%D8%AF-%D9%86%D8%A7%D8%AA%DB%8C%D9%86%DA%AF%D8%A7%D9%85-%D9%81%D8%A7%D8%B1%D8%B3%D8%AA": {
+      "fingerprint": "b450fac15dfdb2e307f3bdbcc1f2805356e7634e7bb26442091a11e60bf7bef5",
+      "sent_at": "2026-12-27T21:27:49.668248+00:00",
+      "status": "sent",
+      "telegram_message_id": 50
     },
     "https://khabarvarzeshi.com/news/567817/%D9%BE%D8%AE%D8%B4-%D8%B2%D9%86%D8%AF%D9%87-%D8%A8%D8%A7%D8%B2%DB%8C-%D9%85%D9%86%DA%86%D8%B3%D8%AA%D8%B1%DB%8C%D9%88%D9%86%D8%A7%DB%8C%D8%AA%D8%AF-%D9%88-%D9%86%D8%A7%D8%AA%DB%8C%D9%86%DA%AF%D8%A7%D9%85-%D9%81%D8%A7%D8%B1%D8%B3%D8%AA-%D8%AA%D9%85%D8%A7%D8%B4%D8%A7%DB%8C-%D9%86%D8%A8%D8%B1%D8%AF-%D8%AD%D8%B3%D8%A7%D8%B3": {
       "fingerprint": "0d28151a921cd4d82cdf85ab7dfa4ce6da0a7e2413d734505e48de070fb46024",
@@ -720,6 +891,12 @@
       "sent_at": "2026-12-27T19:35:20.575326+00:00",
       "status": "sent",
       "telegram_message_id": 32
+    },
+    "https://khabarvarzeshi.com/news/567873/%D9%85%D8%A7%D8%AA%D8%B2%D8%A7%D8%B1%DB%8C-%D8%A8%D8%B9%D8%AF-%DA%AF%D8%A7%D8%B1%DB%8C%D8%AF%D9%88-%D8%A7%D8%AE%D8%B1%D8%A7%D8%AC-%D8%B2%D9%88%D8%AF%D9%87%D9%86%DA%AF%D8%A7%D9%85-%D9%88%D8%AC%D9%87-%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%DA%A9-%D9%85%D8%B1%D8%A8%DB%8C%D8%A7%D9%86-%D9%85%D8%AF%D9%86%D8%B8%D8%B1-%D8%A7%D8%B3%D8%AA%D9%82%D9%84%D8%A7%D9%84": {
+      "fingerprint": "b99782e2082ec349ab8e3e1503e9a105264b4120e6aa20fd841c5a0d72d15a78",
+      "sent_at": "2026-12-27T21:27:53.558799+00:00",
+      "status": "sent",
+      "telegram_message_id": 51
     },
     "https://khabarvarzeshi.com/news/567874/%D8%AF%DA%A9%D8%AA%D8%B1%DB%8C%D9%86-%D9%85%D8%AF%DB%8C%D8%B1%DB%8C%D8%AA-%D8%AF%D8%B1-%D9%BE%D8%B1%D8%B3%D9%BE%D9%88%D9%84%DB%8C%D8%B3-%D9%87%D8%B1-%D8%A8%D9%87%D8%A7%D9%86%D9%87-%DB%8C%DA%A9-%D9%81%D8%B1%D8%B5%D8%AA-%D8%AE%D9%88%D8%AF%D9%86%D9%85%D8%A7%DB%8C%DB%8C-%D8%AD%D8%AA%DB%8C-%D8%A8%D9%87": {
       "fingerprint": "aea2cdeb800f2f2a228dea6e3dc86c0cc9a205487771512f78cd120647ca5f82",
@@ -798,6 +975,30 @@
       "sent_at": "2026-12-27T19:34:00.519099+00:00",
       "status": "sent",
       "telegram_message_id": 14
+    },
+    "https://khabarvarzeshi.com/news/567894/%D9%88%DB%8C%D8%AF%DB%8C%D9%88-%D8%AE%D9%84%D8%A7%D8%B5%D9%87-%D8%A8%D8%A7%D8%B2%DB%8C-%D8%A7%D9%84%D9%86%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B5%D9%84": {
+      "fingerprint": "a5760a02835461bc6eefbc948ed58b8f3e44b6d6e2dfecbe1cbd1aab8e35aeb0",
+      "sent_at": "2026-12-27T21:27:45.314147+00:00",
+      "status": "sent",
+      "telegram_message_id": 49
+    },
+    "https://khabarvarzeshi.com/news/567895/%D8%AE%D8%B4%D9%85-%D8%A2%D9%84%D9%88%D9%86%D8%B3%D9%88-%D8%A7%D8%B2-%D8%B3%D8%AA%D8%A7%D8%B1%D9%87-%DA%86%D9%84%D8%B3%DB%8C-%D8%A8%D8%B9%D8%AF-%D8%A7%D8%B2-%D9%BE%DB%8C%D8%B1%D9%88%D8%B2%DB%8C": {
+      "fingerprint": "174ffde1566f65257ba610e20253a2aa67e59396f73a230ce6cc34dde3b3ab30",
+      "sent_at": "2026-12-27T21:27:40.615458+00:00",
+      "status": "sent",
+      "telegram_message_id": 48
+    },
+    "https://khabarvarzeshi.com/news/567896/%D8%AA%D9%88%D9%82%D9%81-%D8%BA%DB%8C%D8%B1%D9%85%D9%86%D8%AA%D8%B8%D8%B1%D9%87-%D8%A2%D8%B1%D8%B3%D9%86%D8%A7%D9%84-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%DA%A9%D8%B1%DB%8C%D8%B3%D8%AA%D8%A7%D9%84-%D9%BE%D8%A7%D9%84%D8%A7%D8%B3": {
+      "fingerprint": "dc015523844712d421532ee9842753334a0c8b68521da6f9c510fbbc1cf328aa",
+      "sent_at": "2026-12-27T21:27:35.789764+00:00",
+      "status": "sent",
+      "telegram_message_id": 47
+    },
+    "https://khabarvarzeshi.com/news/567898/%D8%B1%D9%88%D8%B2%D9%86%D8%A7%D9%85%D9%87-%D8%AE%D8%A8%D8%B1%D9%88%D8%B1%D8%B2%D8%B4%DB%8C-%D8%AF%D9%88%D8%B4%D9%86%D8%A8%D9%87-%DB%B7-%D8%AF%DB%8C-%DB%B1%DB%B4%DB%B0%DB%B5": {
+      "fingerprint": "1c583a3e17164b8c1d9c8977f2381a5d67ff1b7e895262d2926f8513e824491d",
+      "sent_at": "2026-12-27T21:27:31.712629+00:00",
+      "status": "sent",
+      "telegram_message_id": 46
     },
     "https://varzesh3.ir/news/2455004/حداقل-حقوق-کارمندان-در-سال-۱۴۰۶-اعلام-شد": {
       "reason": "Rejected during source-quality review: not a sports story",
@@ -899,6 +1100,97 @@
       "sent_at": "2026-12-27T19:35:49.160437+00:00",
       "status": "sent",
       "telegram_message_id": 40
+    },
+    "https://varzesh3.ir/news/2455036/از-خودم-متنفرم-که-به-منچستریونایتد-باختیم": {
+      "fingerprint": "9d3142eeb693ca627575f7184f804b82a40c286fcc47a862418c50d8058f28b7",
+      "reason": "HTTPStatusError: Telegram send outcome requires manual reconciliation",
+      "started_at": "2026-12-27T21:28:15.286588+00:00",
+      "status": "uncertain",
+      "updated_at": "2026-12-27T21:28:15.714532+00:00"
+    },
+    "https://varzesh3.ir/news/2455037/نیکفر-محرم-بهترین-گزینه-برای-سپاهان-است": {
+      "fingerprint": "65e22eb8c49d89740a93c8d5da1911c3b248d6f7e3223c3a59cef2b237381c12",
+      "sent_at": "2026-12-27T21:28:14.279070+00:00",
+      "status": "sent",
+      "telegram_message_id": 65
+    },
+    "https://varzesh3.ir/news/2455040/هت-تریک-طارمی-در-آسیا-بهترین-شد": {
+      "fingerprint": "0ee63e6ae8a7840591c1c23d17b7e43d5f6e6084c97d0c9a5073017bc32c1b4a",
+      "sent_at": "2026-12-27T21:28:12.784499+00:00",
+      "status": "sent",
+      "telegram_message_id": 64
+    },
+    "https://varzesh3.ir/news/2455042/یک-بازیکن-فارست-خطرناک-تر-از-کل-منچستریونایتد": {
+      "fingerprint": "f8ca32856c9e120d3b0c2416e7b4d286424f22ae81bbd75f6375b4aacf4b8f1a",
+      "sent_at": "2026-12-27T21:28:11.278084+00:00",
+      "status": "sent",
+      "telegram_message_id": 63
+    },
+    "https://varzesh3.ir/news/2455043/چلسی-در-کلین-شیت-به-۴۷-سال-پیش-برگشت": {
+      "fingerprint": "b1ca26646717d1bd98b829e3f51c69552126c691e540b399656e64e130e52dc3",
+      "sent_at": "2026-12-27T21:28:09.804900+00:00",
+      "status": "sent",
+      "telegram_message_id": 62
+    },
+    "https://varzesh3.ir/news/2455044/مقایسه-عجیب-هزینه-تیم-قهرمان-کشتی-با-فوتبالیست-ها": {
+      "fingerprint": "9723e14ed26e6d75f84a6c98faf71783c55edfc105d12ac0f9c89014cc6dee8f",
+      "sent_at": "2026-12-27T21:28:08.309890+00:00",
+      "status": "sent",
+      "telegram_message_id": 61
+    },
+    "https://varzesh3.ir/news/2455045/پایان-تلخ-باشگاه-پله-بکن-باوئر-و-اسکندریان": {
+      "fingerprint": "ab224b4de7962cedaf62a5c12ea9412e0794269d57ab95684d27fdc553ec837e",
+      "sent_at": "2026-12-27T21:28:06.845507+00:00",
+      "status": "sent",
+      "telegram_message_id": 60
+    },
+    "https://varzesh3.ir/news/2455047/پولسازی-۶۷۶-میلیاردی-باشگاه-پرسپولیس": {
+      "fingerprint": "a1ddd456a34a1bf3ea3770114f3bba1c7f55d208324496b8e8429848c1202801",
+      "sent_at": "2026-12-27T21:28:05.367242+00:00",
+      "status": "sent",
+      "telegram_message_id": 59
+    },
+    "https://varzesh3.ir/news/2455048/سرمربی-پرسپولیس-از-دسترس-خارج-شد": {
+      "fingerprint": "f9cd9d574ce57418942d262ca75067dd3b4043859acd333d4ea5a15c58713907",
+      "sent_at": "2026-12-27T21:28:03.920179+00:00",
+      "status": "sent",
+      "telegram_message_id": 58
+    },
+    "https://varzesh3.ir/news/2455049/کاپیتان-خیبر-با-سری-بالا-و-دلی-آرام-کفش-هایم-را-می-آویزم": {
+      "fingerprint": "14306397dde63fc1174cdf2e18ddbe604315eac27102fd071396afe6e7b92abf",
+      "sent_at": "2026-12-27T21:28:02.436654+00:00",
+      "status": "sent",
+      "telegram_message_id": 57
+    },
+    "https://varzesh3.ir/news/2455051/پاسخ-رد-سپاهان-به-پرسپولیس-برای-عارف": {
+      "fingerprint": "c76e528a4ef8114bebcca84a72c628c253ad3ff95b4f937dc01a9c582df1b823",
+      "sent_at": "2026-12-27T21:28:00.987359+00:00",
+      "status": "sent",
+      "telegram_message_id": 56
+    },
+    "https://varzesh3.ir/news/2455052/فحاشی-به-اسطوره-منچستریونایتد-در-الدترافورد": {
+      "fingerprint": "68e102a5946b0f5c8715ef8e004c185013e7a5ca598d430d9bff6158f876412f",
+      "sent_at": "2026-12-27T21:27:59.531928+00:00",
+      "status": "sent",
+      "telegram_message_id": 55
+    },
+    "https://varzesh3.ir/news/2455053/امیدواری-ستاره-استقلالی-به-موفقیت-افشین-قطبی": {
+      "fingerprint": "a7fcad5f875277f4eb356146cb32da98cfcb63f0ad004339871ddee913ed7e2e",
+      "sent_at": "2026-12-27T21:27:58.059972+00:00",
+      "status": "sent",
+      "telegram_message_id": 54
+    },
+    "https://varzesh3.ir/news/2455055/پالاس-۱-۱-آرسنال-آرتتا-با-داروی-خودش-تنبیه-شد": {
+      "fingerprint": "59b59cb60944bdfbb43439ac38ff48e81e60f6002815cad3dcd92c86fb1ba945",
+      "sent_at": "2026-12-27T21:27:56.517273+00:00",
+      "status": "sent",
+      "telegram_message_id": 53
+    },
+    "https://varzesh3.ir/news/2455060/فرصت-استقلال-و-تراکتور-برای-عبور-از-پرسپولیس": {
+      "fingerprint": "a20f6f41996dbbbddc4250afed9a857f2dd465b739ced103223cf8f45062f3b5",
+      "sent_at": "2026-12-27T21:27:55.037127+00:00",
+      "status": "sent",
+      "telegram_message_id": 52
     }
   }
 }
