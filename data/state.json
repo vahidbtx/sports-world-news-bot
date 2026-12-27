@@ -1,10 +1,10 @@
 {
-  "held_for_launch": [],
-  "launch_initialized": false,
-  "pending": [
+  "held_for_launch": [
     {
       "category": "sports",
       "fingerprint": "188b180bbdb85143c7f34620348deffc0d511ac1f9201e8ea487d30ce942f995",
+      "held_at": "2026-12-27T18:24:37.779516+00:00",
+      "hold_reason": "Pre-launch backlog held for editorial review",
       "published_at": "2026-12-27T16:46:00+00:00",
       "score": 64,
       "source_id": "khabarvarzeshi_sports",
@@ -16,6 +16,8 @@
     {
       "category": "sports",
       "fingerprint": "2adbe109b9dfa1934e0978b1244b16d54c901977fba5f6fe52ea57e9bd61aa70",
+      "held_at": "2026-12-27T18:24:37.779516+00:00",
+      "hold_reason": "Pre-launch backlog held for editorial review",
       "published_at": "2026-12-27T15:54:19+00:00",
       "score": 62,
       "source_id": "khabarvarzeshi_sports",
@@ -27,6 +29,8 @@
     {
       "category": "sports",
       "fingerprint": "7e8ae6516edde0b02bcae70354e6e3b95427756ddd3fd6e1ce746ec3c8805a67",
+      "held_at": "2026-12-27T18:24:37.779516+00:00",
+      "hold_reason": "Pre-launch backlog held for editorial review",
       "published_at": "2026-12-27T15:16:00+00:00",
       "score": 61,
       "source_id": "khabarvarzeshi_sports",
@@ -38,6 +42,8 @@
     {
       "category": "sports",
       "fingerprint": "eb37c6eee0454a5a774fe0caa6f780408c1fc6253a352c0939c529dd8b72d8ce",
+      "held_at": "2026-12-27T18:24:37.779516+00:00",
+      "hold_reason": "Pre-launch backlog held for editorial review",
       "published_at": "2026-12-27T18:02:00+00:00",
       "score": 60,
       "source_id": "khabarvarzeshi_sports",
@@ -49,6 +55,8 @@
     {
       "category": "sports",
       "fingerprint": "a576451625b2a9387ed70819dc2ca037eac52751a5518fc8a21c0bb27575dc96",
+      "held_at": "2026-12-27T18:24:37.779516+00:00",
+      "hold_reason": "Pre-launch backlog held for editorial review",
       "published_at": "2026-12-27T17:47:45.173001+00:00",
       "score": 65,
       "source_id": "varzesh3_news",
@@ -60,6 +68,8 @@
     {
       "category": "sports",
       "fingerprint": "5fd708339dc340409f5e7df294280f009f2b480fcf3016707ed8c4001b7bdc2b",
+      "held_at": "2026-12-27T18:24:37.779516+00:00",
+      "hold_reason": "Pre-launch backlog held for editorial review",
       "published_at": "2026-12-27T17:25:45.173001+00:00",
       "score": 64,
       "source_id": "varzesh3_news",
@@ -71,6 +81,8 @@
     {
       "category": "sports",
       "fingerprint": "77d88c7d2fb20c864fa351a9859d7cc6ced0ae60adaf3d7c5226aea2d46b1eb0",
+      "held_at": "2026-12-27T18:24:37.779516+00:00",
+      "hold_reason": "Pre-launch backlog held for editorial review",
       "published_at": "2026-12-27T17:18:45.173001+00:00",
       "score": 64,
       "source_id": "varzesh3_news",
@@ -82,6 +94,8 @@
     {
       "category": "sports",
       "fingerprint": "3c9defd422ccd240625bff5b832d90966b831c114baef15a9008b08b9d40bc33",
+      "held_at": "2026-12-27T18:24:37.779516+00:00",
+      "hold_reason": "Pre-launch backlog held for editorial review",
       "published_at": "2026-12-27T17:12:45.173001+00:00",
       "score": 64,
       "source_id": "varzesh3_news",
@@ -93,6 +107,8 @@
     {
       "category": "sports",
       "fingerprint": "5398e8b151e7aa0a0b037fdfaf1283c4b22f1ff03120d9c9fd8f9b6fad97534b",
+      "held_at": "2026-12-27T18:24:37.779516+00:00",
+      "hold_reason": "Pre-launch backlog held for editorial review",
       "published_at": "2026-12-27T17:11:45.173001+00:00",
       "score": 64,
       "source_id": "varzesh3_news",
@@ -104,6 +120,8 @@
     {
       "category": "sports",
       "fingerprint": "62c0ca4179c6f385429c54a3ba184c566205e03a4a14b159810a667df7ec393c",
+      "held_at": "2026-12-27T18:24:37.779516+00:00",
+      "hold_reason": "Pre-launch backlog held for editorial review",
       "published_at": "2026-12-27T17:06:45.173001+00:00",
       "score": 64,
       "source_id": "varzesh3_news",
@@ -115,6 +133,8 @@
     {
       "category": "sports",
       "fingerprint": "18ee3b1911b4cd3484ca24484bcaceaeef019ef6ecf6af8c4f996919e10b7e6c",
+      "held_at": "2026-12-27T18:24:37.779516+00:00",
+      "hold_reason": "Pre-launch backlog held for editorial review",
       "published_at": "2026-12-27T17:06:45.173001+00:00",
       "score": 64,
       "source_id": "varzesh3_news",
@@ -126,6 +146,8 @@
     {
       "category": "sports",
       "fingerprint": "050c79ab7bf84598f8eb8732ff4dd7a69c01cd94e13aefeedceacbace8f7f1b4",
+      "held_at": "2026-12-27T18:24:37.779516+00:00",
+      "hold_reason": "Pre-launch backlog held for editorial review",
       "published_at": "2026-12-27T17:06:45.173001+00:00",
       "score": 64,
       "source_id": "varzesh3_news",
@@ -137,6 +159,8 @@
     {
       "category": "sports",
       "fingerprint": "504b8349f85f6a9c9c6a642b498d8587e7433e58dcf3422de0dca5b8ab51b61d",
+      "held_at": "2026-12-27T18:24:37.779516+00:00",
+      "hold_reason": "Pre-launch backlog held for editorial review",
       "published_at": "2026-12-27T17:06:45.173001+00:00",
       "score": 64,
       "source_id": "varzesh3_news",
@@ -148,6 +172,8 @@
     {
       "category": "sports",
       "fingerprint": "66ed3c93eb258206daf3d0581cbc293bd89fad41c003ce9531f844c9252b2417",
+      "held_at": "2026-12-27T18:24:37.779516+00:00",
+      "hold_reason": "Pre-launch backlog held for editorial review",
       "published_at": "2026-12-27T17:06:45.173001+00:00",
       "score": 69,
       "source_id": "varzesh3_news",
@@ -159,6 +185,8 @@
     {
       "category": "sports",
       "fingerprint": "7aaf41249b31d02a0315a5d61a630bb939d982ccc0352ee01a723c579e246514",
+      "held_at": "2026-12-27T18:24:37.779516+00:00",
+      "hold_reason": "Pre-launch backlog held for editorial review",
       "published_at": "2026-12-27T17:06:45.173001+00:00",
       "score": 64,
       "source_id": "varzesh3_news",
@@ -170,6 +198,8 @@
     {
       "category": "sports",
       "fingerprint": "04cec25ea2f3e69d8a7128587d532ddbcc1d4c8a1ef4246472403091ebc28ac0",
+      "held_at": "2026-12-27T18:24:37.779516+00:00",
+      "hold_reason": "Pre-launch backlog held for editorial review",
       "published_at": "2026-12-27T17:06:45.173001+00:00",
       "score": 69,
       "source_id": "varzesh3_news",
@@ -181,6 +211,8 @@
     {
       "category": "sports",
       "fingerprint": "6cca84a5d25fee609a15e37ff33bba9ff1666445ba3b91fb8c7ff98110ca6f37",
+      "held_at": "2026-12-27T18:24:37.779516+00:00",
+      "hold_reason": "Pre-launch backlog held for editorial review",
       "published_at": "2026-12-27T17:06:45.173001+00:00",
       "score": 64,
       "source_id": "varzesh3_news",
@@ -192,6 +224,8 @@
     {
       "category": "sports",
       "fingerprint": "63478f71423df08510e7c1f5b0417bf9165a50f890e64176a9bdf6b02406bd2c",
+      "held_at": "2026-12-27T18:24:37.779516+00:00",
+      "hold_reason": "Pre-launch backlog held for editorial review",
       "published_at": "2026-12-27T17:06:45.173001+00:00",
       "score": 69,
       "source_id": "varzesh3_news",
@@ -203,6 +237,8 @@
     {
       "category": "sports",
       "fingerprint": "66b534a751be896503aa297d133e5013192b2812c81cfd8c476ed43fbf77fa79",
+      "held_at": "2026-12-27T18:24:37.779516+00:00",
+      "hold_reason": "Pre-launch backlog held for editorial review",
       "published_at": "2026-12-27T17:06:45.173001+00:00",
       "score": 64,
       "source_id": "varzesh3_news",
@@ -214,6 +250,8 @@
     {
       "category": "sports",
       "fingerprint": "8a4654dfbd4986ee54f2c52e784592e2bb83e651313b9fc476e4f13f8e404541",
+      "held_at": "2026-12-27T18:24:37.779516+00:00",
+      "hold_reason": "Pre-launch backlog held for editorial review",
       "published_at": "2026-12-27T17:06:45.173001+00:00",
       "score": 64,
       "source_id": "varzesh3_news",
@@ -225,6 +263,8 @@
     {
       "category": "sports",
       "fingerprint": "b2a66533115246134c220668b153cb85551842fa3a8cca964f45d3ee2a2977d0",
+      "held_at": "2026-12-27T18:24:37.779516+00:00",
+      "hold_reason": "Pre-launch backlog held for editorial review",
       "published_at": "2026-12-27T16:06:45.173001+00:00",
       "score": 62,
       "source_id": "varzesh3_news",
@@ -236,6 +276,8 @@
     {
       "category": "sports",
       "fingerprint": "b962f47f688826862cc45e97ac15ae2f6030f446d20ad45b31db93f498c2f817",
+      "held_at": "2026-12-27T18:24:37.779516+00:00",
+      "hold_reason": "Pre-launch backlog held for editorial review",
       "published_at": "2026-12-27T16:06:45.173001+00:00",
       "score": 62,
       "source_id": "varzesh3_news",
@@ -247,6 +289,8 @@
     {
       "category": "sports",
       "fingerprint": "dae8b52704acfa218b4d7ebe560a1de77ba518ed252f13f0873cf5efbb7af42f",
+      "held_at": "2026-12-27T18:24:37.779516+00:00",
+      "hold_reason": "Pre-launch backlog held for editorial review",
       "published_at": "2026-12-27T18:12:53.050453+00:00",
       "score": 65,
       "source_id": "varzesh3_news",
@@ -258,6 +302,8 @@
     {
       "category": "sports",
       "fingerprint": "9c2135b3bce55f09f47603cfd0a81aba82d2bee73949b87929074686da485f2d",
+      "held_at": "2026-12-27T18:24:37.779516+00:00",
+      "hold_reason": "Pre-launch backlog held for editorial review",
       "published_at": "2026-12-27T18:10:53.050453+00:00",
       "score": 65,
       "source_id": "varzesh3_news",
@@ -269,6 +315,8 @@
     {
       "category": "sports",
       "fingerprint": "71ee7fbbbd6b2c3bee72fc0715766f5dc7ade2805d565dea5030a782205b9876",
+      "held_at": "2026-12-27T18:24:37.779516+00:00",
+      "hold_reason": "Pre-launch backlog held for editorial review",
       "published_at": "2026-12-27T18:22:11.849824+00:00",
       "score": 70,
       "source_id": "varzesh3_news",
@@ -280,6 +328,8 @@
     {
       "category": "sports",
       "fingerprint": "fb7e2750115ace5fc9547abb53f66fbeb51a64a7452e4b1dd0396555595ad95d",
+      "held_at": "2026-12-27T18:24:37.779516+00:00",
+      "hold_reason": "Pre-launch backlog held for editorial review",
       "published_at": "2026-12-27T18:18:11.849824+00:00",
       "score": 65,
       "source_id": "varzesh3_news",
@@ -289,6 +339,9 @@
       "url": "https://varzesh3.ir/news/2455009/تمسخر-میسون-مونت-تک-تیرانداز-به-او-شلیک-کرد"
     }
   ],
+  "launch_initialized": true,
+  "launch_initialized_at": "2026-12-27T18:24:37.779516+00:00",
+  "pending": [],
   "published_fingerprints": [],
   "published_stories": [],
   "published_urls": [],
