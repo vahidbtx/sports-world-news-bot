@@ -11,6 +11,7 @@ from sports_world.classification import is_sports_article
 from sports_world.dedup import is_duplicate, story_fingerprint
 from sports_world.formatter import format_post
 from sports_world.models import Article
+from sports_world.media import fetch_quality_image
 from sports_world.scoring import score_article
 from sports_world.settings import Settings
 from sports_world.state import StateStore
@@ -31,6 +32,7 @@ def _article_record(article: Article) -> dict[str, Any]:
         "summary": article.summary,
         "category": article.category,
         "score": article.score,
+        "image_url": article.image_url,
         "fingerprint": story_fingerprint(article),
     }
 
@@ -45,6 +47,7 @@ def _article_from_record(record: dict[str, Any]) -> Article:
         category=str(record.get("category", "sports")),
         source_name=str(record.get("source_name", record.get("source_id", ""))),
         score=int(record.get("score", 0)),
+        image_url=str(record.get("image_url", "")),
     )
     return article
 
@@ -130,10 +133,23 @@ async def _publish_pending(
             diagnostics["publish_skipped"] += 1
             continue
 
+        post_text = format_post(article)
+        image_bytes = None
+        if article.image_url and len(post_text) <= 1024:
+            image_bytes = await fetch_quality_image(
+                article.image_url, settings.request_timeout_seconds
+            )
+
         store.mark_sending(state, article)
         diagnostics["publish_attempted"] += 1
         try:
-            message_id = await publisher.send_message(format_post(article))
+            send_photo = getattr(publisher, "send_photo", None)
+            if image_bytes is not None and callable(send_photo):
+                message_id = await send_photo(image_bytes, post_text)
+                diagnostics["published_with_image"] = diagnostics.get("published_with_image", 0) + 1
+            else:
+                message_id = await publisher.send_message(post_text)
+                diagnostics["published_text_only"] = diagnostics.get("published_text_only", 0) + 1
         except Exception as exc:
             # A timeout or transport failure can happen after Telegram accepted
             # the message. Never retry automatically: doing so can duplicate it.
