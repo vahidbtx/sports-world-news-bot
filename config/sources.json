@@ -5,7 +5,7 @@
       "name": "خبرگزاری تسنیم - ورزشی",
       "feed_url": "https://www.tasnimnews.ir/fa/rss/feeds/3/0/0/0",
       "enabled": true,
-      "trusted": false,
+      "trusted": true,
       "category": "sports",
       "sports_only": false,
       "language": "fa",
@@ -45,5 +45,5 @@
       "notes": "Mixed-category feed. Disabled until a dedicated sports RSS endpoint is verified; do not use as a primary sports source."
     }
   ],
-  "note": "Primary collection uses dedicated sports RSS feeds only. YJC is removed. Mixed-category ISNA is retained disabled pending discovery of its official sports feed. sports_only is false only for feeds explicitly dedicated to the sports service; all sources remain untrusted for scoring until repeated live validation and editorial review. Publishing remains disabled."
+  "note": "Primary collection uses dedicated sports RSS feeds only. YJC is removed. Mixed-category ISNA is retained disabled pending discovery of its official sports feed. sports_only is false only for feeds explicitly dedicated to the sports service; all three dedicated sports sources are marked trusted for source-reliability scoring after successful live runner retrieval; editorial quality remains subject to scoring and review. Publishing remains disabled."
 }
