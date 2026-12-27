@@ -281,3 +281,27 @@ def test_validated_image_is_sent_with_caption_and_recorded_once(tmp_path, monkey
     assert saved["pending"] == []
     assert saved["send_journal"][article.url]["telegram_message_id"] == 654
 
+
+
+def test_missing_or_low_quality_image_falls_back_to_text_post(tmp_path, monkeypatch):
+    now = datetime(2026, 12, 27, 18, tzinfo=timezone.utc)
+    config = tmp_path / "sources.json"
+    write_empty_config(config)
+    store = StateStore(tmp_path / "state.json")
+    article = make_article(now)
+    article.image_url = "https://cdn.example.com/low-quality.jpg"
+    seed_pending(store, article)
+    publisher = FakePublisher()
+
+    async def reject_image(url, timeout):
+        return None
+
+    monkeypatch.setattr("sports_world.pipeline.fetch_quality_image", reject_image)
+
+    result = run(make_settings(True), config, store, publisher, now)
+
+    assert result["published"] == 1
+    assert result["published_text_only"] == 1
+    assert result["image_rejected_or_unavailable"] == 1
+    assert len(publisher.messages) == 1
+    assert publisher.messages[0].startswith("📰 <b>«قهرمانی تاریخی تیم ملی»</b>")
