@@ -110,6 +110,16 @@ async def _publish_pending(
             diagnostics["publish_skipped"] += 1
             continue
 
+        if is_duplicate(
+            article,
+            set(state["published_urls"]),
+            set(state["published_fingerprints"]),
+            state["published_stories"],
+        ):
+            store.mark_expired(state, article.url, "Story matches a previously published headline")
+            diagnostics["publish_skipped"] += 1
+            continue
+
         age = now - article.published_at
         if age < timedelta(minutes=-5) or age > timedelta(hours=settings.max_article_age_hours):
             store.mark_expired(state, article.url, "Article expired before publication")
@@ -178,6 +188,11 @@ async def run_cycle(
         for item in pending
         if isinstance(item, dict) and item.get("fingerprint")
     }
+    seen_stories = list(state["published_stories"]) + [
+        {"title": item.get("title", ""), "published_at": item.get("published_at", "")}
+        for item in pending
+        if isinstance(item, dict)
+    ]
     rss = collector or CompositeCollector(settings.request_timeout_seconds)
 
     diagnostics: dict[str, Any] = {
@@ -249,7 +264,7 @@ async def run_cycle(
                     diagnostics["rejected_below_score"] += 1
                     continue
 
-                if is_duplicate(article, seen_urls, seen_fingerprints):
+                if is_duplicate(article, seen_urls, seen_fingerprints, seen_stories):
                     diagnostics["duplicates"] += 1
                     continue
 
@@ -257,6 +272,10 @@ async def run_cycle(
                 pending.append(record)
                 seen_urls.add(article.url)
                 seen_fingerprints.add(record["fingerprint"])
+                seen_stories.append({
+                    "title": article.title,
+                    "published_at": article.published_at.isoformat(),
+                })
                 source_result["eligible"] += 1
                 diagnostics["eligible"] += 1
                 diagnostics["pending_added"] += 1
