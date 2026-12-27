@@ -44,4 +44,4 @@ _NORMALIZED_TERMS = tuple(_normalize(term) for term in SPORTS_TERMS)
 def is_sports_article(title: str, summary: str = "") -> bool:
     """Conservative Persian sports-topic gate for mixed-category news feeds."""
     content = f" {_normalize(title)} {_normalize(summary)} "
-    return any(f" {term} " in content or term in content for term in _NORMALIZED_TERMS)
+    return any(f" {term} " in content for term in _NORMALIZED_TERMS)
