@@ -212,12 +212,18 @@ async def run_cycle(
             continue
 
         source_id = source.get("id")
-        feed_url = source.get("feed_url")
-        if not isinstance(source_id, str) or not source_id.strip() or not isinstance(feed_url, str) or not feed_url.strip():
+        collector_type = source.get("collector_type", "rss")
+        endpoint = source.get("listing_url") if collector_type == "varzesh3_html" else source.get("feed_url")
+        if (
+            not isinstance(source_id, str)
+            or not source_id.strip()
+            or not isinstance(endpoint, str)
+            or not endpoint.strip()
+        ):
             diagnostics["invalid_source_entries"] += 1
             diagnostics["sources"][f"invalid_entry_{index}"] = {
                 "status": "invalid_configuration",
-                "error": "Enabled source requires non-empty string fields: id and feed_url",
+                "error": "Enabled source requires id and the endpoint matching its collector type",
             }
             continue
 
