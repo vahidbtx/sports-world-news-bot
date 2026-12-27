@@ -22,6 +22,8 @@ class StateStore:
                 "published_fingerprints": [],
                 "published_stories": [],
                 "pending": [],
+                "held_for_launch": [],
+                "launch_initialized": False,
                 "send_journal": {},
             }
         state = json.loads(self.path.read_text(encoding="utf-8"))
@@ -30,6 +32,8 @@ class StateStore:
             ("published_fingerprints", []),
             ("published_stories", []),
             ("pending", []),
+            ("held_for_launch", []),
+            ("launch_initialized", False),
             ("send_journal", {}),
         ):
             state.setdefault(key, default)
@@ -50,6 +54,31 @@ class StateStore:
         finally:
             if temp_path and os.path.exists(temp_path):
                 os.unlink(temp_path)
+
+    def hold_pending_for_launch(self, state: dict[str, Any], at: datetime) -> int:
+        """Quarantine the pre-launch backlog so first activation cannot burst-publish it."""
+        pending = state["pending"]
+        held = state["held_for_launch"]
+        held_urls = {item.get("url") for item in held if isinstance(item, dict)}
+        count = 0
+        for record in pending:
+            if not isinstance(record, dict):
+                continue
+            url = str(record.get("url", ""))
+            if not url or url in held_urls:
+                continue
+            held.append({
+                **record,
+                "held_at": at.astimezone(timezone.utc).isoformat(),
+                "hold_reason": "Pre-launch backlog held for editorial review",
+            })
+            held_urls.add(url)
+            count += 1
+        state["pending"] = []
+        state["launch_initialized"] = True
+        state["launch_initialized_at"] = at.astimezone(timezone.utc).isoformat()
+        self.save(state)
+        return count
 
     def mark_sending(self, state: dict[str, Any], article: Article) -> None:
         state["send_journal"][article.url] = {
