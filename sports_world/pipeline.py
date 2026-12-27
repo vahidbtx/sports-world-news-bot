@@ -6,7 +6,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Protocol
 
-from sports_world.collector import RSSCollector
+from sports_world.collector import CompositeCollector, RSSCollector
 from sports_world.classification import is_sports_article
 from sports_world.dedup import is_duplicate, story_fingerprint
 from sports_world.formatter import format_post
@@ -178,7 +178,7 @@ async def run_cycle(
         for item in pending
         if isinstance(item, dict) and item.get("fingerprint")
     }
-    rss = collector or RSSCollector(settings.request_timeout_seconds)
+    rss = collector or CompositeCollector(settings.request_timeout_seconds)
 
     diagnostics: dict[str, Any] = {
         "cycle_at": clock.isoformat(),
