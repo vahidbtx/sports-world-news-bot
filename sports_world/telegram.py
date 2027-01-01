@@ -10,7 +10,7 @@ APPROVED_FOOTER = "⚽ دنیای ورزش | @donyaye_varzesh24"
 
 def validate_post_template(text: str) -> str:
     """Fail closed unless every outbound sports post uses the permanent Telegram layout."""
-    parts = str(text or "").split("\\n\\n")
+    parts = str(text or "").split("\n\n")
     if len(parts) < 2 or any(not part.strip() for part in parts):
         raise ValueError("Post must contain a title and the channel signature.")
     match = re.fullmatch(r"<blockquote><b>🔴 (.+)</b></blockquote>", parts[0], re.DOTALL)
@@ -25,9 +25,9 @@ def validate_post_template(text: str) -> str:
         raise ValueError("Every body paragraph must start with 🔹.")
     if any("<" in part or ">" in part for part in parts[1:]):
         raise ValueError("Unexpected HTML markup outside the title Blockquote.")
-    normalized_title = re.sub(r"\\s+", " ", re.sub(r"<[^>]*>", "", title)).casefold()
+    normalized_title = re.sub(r"\s+", " ", re.sub(r"<[^>]*>", "", title)).casefold()
     if any(
-        re.sub(r"\\s+", " ", part[2:]).casefold().startswith(normalized_title)
+        re.sub(r"\s+", " ", part[2:]).casefold().startswith(normalized_title)
         for part in parts[1:-1]
     ):
         raise ValueError("Headline must not be repeated at the start of the body.")
