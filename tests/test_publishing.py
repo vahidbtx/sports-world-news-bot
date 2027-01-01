@@ -68,6 +68,7 @@ def seed_pending(store, article, journal=None, launch_initialized=True):
         "category": article.category,
         "score": article.score,
         "image_url": article.image_url,
+        "image_context": article.image_context,
         "fingerprint": story_fingerprint(article),
     })
     if journal:
@@ -117,7 +118,7 @@ def test_successful_send_records_message_and_removes_pending(tmp_path):
     assert result["published"] == 1
     assert result["publish_uncertain"] == 0
     assert len(publisher.messages) == 1
-    assert publisher.messages[0].startswith("📰 <b>«قهرمانی تاریخی تیم ملی»</b>")
+    assert publisher.messages[0].startswith("<blockquote><b>🔴 قهرمانی تاریخی تیم ملی</b></blockquote>")
     assert "https://example.com" not in publisher.messages[0]
     assert saved["pending"] == []
     assert article.url in saved["published_urls"]
@@ -260,6 +261,7 @@ def test_validated_image_is_sent_with_caption_and_recorded_once(tmp_path, monkey
     store = StateStore(tmp_path / "state.json")
     article = make_article(now)
     article.image_url = "https://cdn.example.com/sports.jpg"
+    article.image_context = "قهرمانی تاریخی تیم ملی"
     seed_pending(store, article)
     publisher = FakePhotoPublisher()
 
@@ -277,7 +279,7 @@ def test_validated_image_is_sent_with_caption_and_recorded_once(tmp_path, monkey
     assert result["published_text_only"] == 0
     assert len(publisher.photos) == 1
     assert publisher.photos[0][0] == b"validated-jpeg-bytes"
-    assert publisher.photos[0][1].startswith("📰 <b>«قهرمانی تاریخی تیم ملی»</b>")
+    assert publisher.photos[0][1].startswith("<blockquote><b>🔴 قهرمانی تاریخی تیم ملی</b></blockquote>")
     assert saved["pending"] == []
     assert saved["send_journal"][article.url]["telegram_message_id"] == 654
 

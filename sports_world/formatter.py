@@ -36,7 +36,7 @@ def format_post(article: Article) -> str:
         summary = "🔹 جزئیات تکمیلی این خبر در حال بررسی است."
 
     return (
-        f"📰 <b>«{title}»</b>\n\n"
+        f"<blockquote><b>🔴 {title}</b></blockquote>\n\n"
         f"{summary}\n\n"
         f"⚽ دنیای ورزش | @donyaye_varzesh24"
     )

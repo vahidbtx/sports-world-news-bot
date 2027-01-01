@@ -11,7 +11,7 @@ from sports_world.classification import is_sports_article
 from sports_world.dedup import is_duplicate, story_fingerprint
 from sports_world.formatter import format_post
 from sports_world.models import Article
-from sports_world.media import fetch_quality_image
+from sports_world.media import fetch_quality_image, image_matches_story
 from sports_world.scoring import score_article
 from sports_world.settings import Settings
 from sports_world.state import StateStore
@@ -33,6 +33,7 @@ def _article_record(article: Article) -> dict[str, Any]:
         "category": article.category,
         "score": article.score,
         "image_url": article.image_url,
+        "image_context": article.image_context,
         "fingerprint": story_fingerprint(article),
     }
 
@@ -48,6 +49,7 @@ def _article_from_record(record: dict[str, Any]) -> Article:
         source_name=str(record.get("source_name", record.get("source_id", ""))),
         score=int(record.get("score", 0)),
         image_url=str(record.get("image_url", "")),
+        image_context=str(record.get("image_context", "")),
     )
     return article
 
@@ -141,7 +143,7 @@ async def _publish_pending(
         image_bytes = None
         if article.image_url:
             diagnostics["image_candidates"] += 1
-            if len(post_text) <= 1024:
+            if len(post_text) <= 1024 and image_matches_story(article.title, article.image_context):
                 image_bytes = await fetch_quality_image(
                     article.image_url, settings.request_timeout_seconds
                 )
@@ -304,6 +306,10 @@ async def run_cycle(
                 if is_duplicate(article, seen_urls, seen_fingerprints, seen_stories):
                     diagnostics["duplicates"] += 1
                     continue
+
+                enrich = getattr(rss, "enrich_article", None)
+                if callable(enrich):
+                    await enrich(article)
 
                 record = _article_record(article)
                 pending.append(record)

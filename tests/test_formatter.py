@@ -16,7 +16,7 @@ def test_persian_post_uses_bold_quoted_newspaper_title_and_channel_signature():
 
     rendered = format_post(article)
 
-    assert rendered.startswith("📰 <b>«عنوان خبر»</b>")
+    assert rendered.startswith("<blockquote><b>🔴 عنوان خبر</b></blockquote>")
     assert "🔹 شرح خبر" in rendered
     assert "⚽ دنیای ورزش | @donyaye_varzesh24" in rendered
     assert "🔔 دنیای ورزش" not in rendered
@@ -79,7 +79,7 @@ def test_html_special_characters_are_escaped():
 
     rendered = format_post(article)
 
-    assert "📰 <b>«خبر &lt;ویژه&gt; &amp; مهم»</b>" in rendered
+    assert "<blockquote><b>🔴 خبر &lt;ویژه&gt; &amp; مهم</b></blockquote>" in rendered
     assert "5 &lt; 6" in rendered
     assert "A &amp; B" in rendered
 
@@ -95,5 +95,5 @@ def test_image_marker_is_never_added_to_the_headline():
 
     rendered = format_post(article)
 
-    assert "📰 <b>«عنوان خبر»</b>" in rendered
+    assert "<blockquote><b>🔴 عنوان خبر</b></blockquote>" in rendered
     assert "+ تصویر" not in rendered

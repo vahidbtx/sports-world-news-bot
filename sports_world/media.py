@@ -18,6 +18,31 @@ MAX_PIXELS = 40_000_000
 ALLOWED_FORMATS = {"JPEG", "PNG", "WEBP"}
 
 
+def image_matches_story(title: str, image_context: str) -> bool:
+    """Fail closed unless image alt/caption metadata shares distinctive story terms."""
+    import re
+    import unicodedata
+
+    def tokens(value: str) -> set[str]:
+        value = unicodedata.normalize("NFKC", value or "").lower()
+        value = value.replace("ي", "ی").replace("ك", "ک").replace("‌", " ")
+        value = re.sub(r"[^\w\s]", " ", value, flags=re.UNICODE)
+        ignored = {
+            "تیم", "ملی", "باشگاه", "ورزش", "ورزشی", "گزارش", "تصویر",
+            "عکس", "خبر", "امروز", "دیروز", "در", "از", "به", "با",
+            "برای", "و", "یک", "این", "آن", "شد", "کرد", "اعلام",
+        }
+        return {part for part in value.split() if len(part) >= 3 and part not in ignored and not part.isdigit()}
+
+    headline = tokens(title)
+    context = tokens(image_context)
+    if not headline or not context:
+        return False
+    overlap = headline & context
+    required = 2 if len(headline) >= 4 else 1
+    return len(overlap) >= required
+
+
 async def _public_https_url(url: str) -> bool:
     try:
         parsed = urlsplit(url)

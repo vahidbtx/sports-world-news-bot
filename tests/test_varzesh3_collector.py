@@ -20,6 +20,7 @@ def test_varzesh3_listing_parser_extracts_persian_title_summary_and_relative_tim
     assert articles[0].title == "رنگ منچستر قرمز نیست، سبز و طلایی است! (عکس)"
     assert articles[0].published_at == datetime(2026, 12, 27, 17, 39, tzinfo=timezone.utc)
     assert "هواداران" in articles[0].summary
+    assert articles[0].summary.count("هزاران نفر از هواداران منچستریونایتد اعتراض کردند") == 1
     assert articles[0].url == "https://varzesh3.ir/news/2455002/sample-story"
     assert articles[0].source_name == "ورزش سه"
 

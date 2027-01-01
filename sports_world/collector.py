@@ -50,42 +50,77 @@ def entry_datetime(entry: Any) -> datetime | None:
     return None
 
 
-def _entry_image_url(entry: Any) -> str:
-    """Return an image explicitly attached to this RSS item, if present."""
-    candidates: list[tuple[int, str]] = []
+def _entry_image(entry: Any) -> tuple[str, str]:
+    """Return the best RSS image together with its own descriptive metadata."""
+    candidates: list[tuple[int, str, str]] = []
     for media in entry.get("media_content", []) or []:
         if not isinstance(media, dict):
             continue
         media_type = str(media.get("type", "")).lower()
         url = str(media.get("url", "")).strip()
+        context = " ".join(str(media.get(key, "")) for key in ("title", "description", "alt", "name"))
         if url and (media_type.startswith("image/") or not media_type):
             try:
                 width = int(media.get("width", 0) or 0)
                 height = int(media.get("height", 0) or 0)
             except (TypeError, ValueError):
                 width = height = 0
-            candidates.append((width * height, url))
+            candidates.append((width * height, url, context))
     for media in entry.get("media_thumbnail", []) or []:
         if isinstance(media, dict):
             url = str(media.get("url", "")).strip()
+            context = " ".join(str(media.get(key, "")) for key in ("title", "description", "alt", "name"))
             if url:
-                candidates.append((0, url))
+                candidates.append((0, url, context))
     for enclosure in entry.get("enclosures", []) or []:
         if isinstance(enclosure, dict):
             media_type = str(enclosure.get("type", "")).lower()
             url = str(enclosure.get("href", enclosure.get("url", ""))).strip()
+            context = " ".join(str(enclosure.get(key, "")) for key in ("title", "description", "alt"))
             if url and media_type.startswith("image/"):
-                candidates.append((0, url))
+                candidates.append((0, url, context))
     for link in entry.get("links", []) or []:
         if isinstance(link, dict):
             media_type = str(link.get("type", "")).lower()
             url = str(link.get("href", "")).strip()
+            context = " ".join(str(link.get(key, "")) for key in ("title", "description", "alt"))
             if url and media_type.startswith("image/"):
-                candidates.append((0, url))
-    if not candidates:
-        return ""
+                candidates.append((0, url, context))
     candidates.sort(key=lambda item: item[0], reverse=True)
-    return candidates[0][1]
+    return (candidates[0][1], candidates[0][2]) if candidates else ("", "")
+
+
+def _entry_image_url(entry: Any) -> str:
+    return _entry_image(entry)[0]
+
+
+def _deduplicate_summary(value: str) -> str:
+    """Remove repeated sentences before summary scoring or display."""
+    paragraphs: list[str] = []
+    seen: set[str] = set()
+    for raw in re.split(r"\n+|(?<=[.!؟])\s+", value or ""):
+        sentence = " ".join(raw.split()).strip(" ،؛")
+        normalized = sentence.replace("ي", "ی").replace("ك", "ک").casefold()
+        if sentence and normalized not in seen:
+            seen.add(normalized)
+            paragraphs.append(sentence)
+    return " ".join(paragraphs)
+
+
+class _ArticleMetadataParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.meta: dict[str, str] = {}
+        self.image_alt = ""
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        values = {key.lower(): (value or "") for key, value in attrs}
+        if tag.lower() == "meta":
+            key = (values.get("property") or values.get("name") or "").lower()
+            if key and values.get("content"):
+                self.meta[key] = values["content"].strip()
+        elif tag.lower() == "img" and not self.image_alt:
+            self.image_alt = (values.get("alt") or values.get("title") or "").strip()
 
 
 class RSSCollector:
@@ -141,6 +176,7 @@ class RSSCollector:
             if allowed_domains and not any(host == domain or host.endswith("." + domain) for domain in allowed_domains):
                 continue
             publisher_name = _DOMAIN_NAMES.get(host, host) if allowed_domains else source.get("name", source["id"])
+            image_url, image_context = _entry_image(entry)
             try:
                 articles.append(
                     Article(
@@ -150,8 +186,9 @@ class RSSCollector:
                         source_name=publisher_name,
                         category=source.get("category", "other"),
                         published_at=published_at,
-                        summary=str(entry.get("summary", "")).strip(),
-                        image_url=_entry_image_url(entry),
+                        summary=_deduplicate_summary(str(entry.get("summary", "")).strip()),
+                        image_url=image_url,
+                        image_context=image_context,
                     )
                 )
             except (KeyError, TypeError, ValueError):
@@ -168,7 +205,7 @@ class _Varzesh3ListingParser(HTMLParser):
 
     def _finish(self) -> None:
         if self.current is not None:
-            self.current["summary"] = " ".join(self.current.get("summary", "").split())
+            self.current["summary"] = _deduplicate_summary(self.current.get("summary", ""))
             self.items.append(self.current)
             self.current = None
 
@@ -227,7 +264,7 @@ def parse_varzesh3_listing(
     articles: list[Article] = []
     for item in parser.items:
         title = " ".join(item.get("title", "").split())
-        summary = " ".join(item.get("summary", "").split())
+        summary = _deduplicate_summary(item.get("summary", ""))
         relative = _persian_digits(item.get("relative_time", ""))
         match = re.search(r"(\d+)\s*(دقیقه|ساعت|روز)\s*پیش", relative)
         if not title or not match:
@@ -276,6 +313,37 @@ class Varzesh3HTMLCollector:
             raise ValueError("Varzesh3 listing redirected outside the official domain")
         return parse_varzesh3_listing(response.text, base_url=str(response.url))
 
+    async def enrich_article(self, article: Article) -> None:
+        """Fetch article-specific image metadata; missing or unrelated alt text means text-only."""
+        if article.source_id != "varzesh3_news":
+            return
+        try:
+            async with httpx.AsyncClient(
+                timeout=httpx.Timeout(self.timeout_seconds, connect=self.timeout_seconds),
+                follow_redirects=True,
+                headers={"User-Agent": "Mozilla/5.0 (compatible; SportsWorldNewsBot/0.1)"},
+            ) as client:
+                response = await client.get(article.url)
+                response.raise_for_status()
+            if _host(str(response.url)) != "varzesh3.ir":
+                return
+            parser = _ArticleMetadataParser()
+            parser.feed(response.text[:700000])
+            image_url = parser.meta.get("og:image") or parser.meta.get("twitter:image") or ""
+            image_context = (
+                parser.meta.get("og:image:alt")
+                or parser.meta.get("twitter:image:alt")
+                or parser.image_alt
+            )
+            if image_url.startswith("//"):
+                image_url = "https:" + image_url
+            from sports_world.media import image_matches_story
+            if image_url.startswith("https://") and image_matches_story(article.title, image_context):
+                article.image_url = image_url
+                article.image_context = image_context
+        except (httpx.HTTPError, OSError, ValueError):
+            return
+
 
 class CompositeCollector:
     def __init__(self, timeout_seconds: float = 25.0) -> None:
@@ -286,3 +354,6 @@ class CompositeCollector:
         if source.get("collector_type") == "varzesh3_html":
             return await self.varzesh3.collect(source)
         return await self.rss.collect(source)
+
+    async def enrich_article(self, article: Article) -> None:
+        await self.varzesh3.enrich_article(article)

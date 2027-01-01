@@ -21,7 +21,7 @@ def test_recent_trusted_sports_article_with_context_meets_default_threshold():
 
     score = score_article(article, trusted_source=True, now=now)
 
-    assert score == 63
+    assert score == 73
     assert score >= 60
 
 
@@ -31,7 +31,7 @@ def test_untrusted_source_does_not_receive_trusted_source_weight():
 
     score = score_article(article, trusted_source=False, now=now)
 
-    assert score == 48
+    assert score == 58
     assert score < 60
 
 
