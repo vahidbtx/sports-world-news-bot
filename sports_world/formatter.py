@@ -25,7 +25,7 @@ def _clean_summary(summary: str) -> list[str]:
 
 
 def format_post(article: Article) -> str:
-    """Render a Persian sports-news post with a quoted, bold title."""
+    """Render a Persian sports-news post with a bold Telegram Blockquote title."""
     clean_title = re.sub(r"\s*\+\s*تصویر\s*$", "", article.title.strip())
     title = html.escape(clean_title)
     paragraphs = _clean_summary(article.summary)

@@ -306,4 +306,4 @@ def test_missing_or_low_quality_image_falls_back_to_text_post(tmp_path, monkeypa
     assert result["published_text_only"] == 1
     assert result["image_rejected_or_unavailable"] == 1
     assert len(publisher.messages) == 1
-    assert publisher.messages[0].startswith("📰 <b>«قهرمانی تاریخی تیم ملی»</b>")
+    assert publisher.messages[0].startswith("<blockquote><b>🔴 قهرمانی تاریخی تیم ملی</b></blockquote>")

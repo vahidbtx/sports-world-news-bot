@@ -5,7 +5,7 @@ import random
 
 from PIL import Image
 
-from sports_world.media import _is_usable_image
+from sports_world.media import _is_usable_image, image_matches_story
 from sports_world.collector import _entry_image_url
 
 
@@ -40,11 +40,26 @@ def test_rejects_non_image_payload_and_mismatched_content_type():
     assert _is_usable_image(b"not an image" * 3000, "image/jpeg") is False
 
 
+def test_image_is_accepted_only_when_descriptive_metadata_matches_story():
+    assert image_matches_story(
+        "قهرمانی تاریخی تیم ملی والیبال",
+        "قهرمانی تاریخی تیم ملی والیبال در مسابقات آسیایی",
+    )
+    assert not image_matches_story(
+        "قهرمانی تاریخی تیم ملی والیبال",
+        "تصویر آرشیوی ساختمان و لوگوی رسانه",
+    )
+    assert not image_matches_story(
+        "قهرمانی تاریخی تیم ملی والیبال",
+        "",
+    )
+
+
 def test_rss_image_selection_prefers_largest_item_attached_image():
     entry = {
         "media_content": [
             {"url": "https://cdn.example.com/thumb.jpg", "type": "image/jpeg", "width": "320", "height": "180"},
-            {"url": "https://cdn.example.com/large.jpg", "type": "image/jpeg", "width": "1280", "height": "720"},
+            {"url": "https://cdn.example.com/large.jpg", "type": "image/jpeg", "width": "1280", "height": "720", "title": "قهرمانی تاریخی تیم ملی والیبال"},
         ],
         "media_thumbnail": [{"url": "https://cdn.example.com/small.jpg"}],
     }
