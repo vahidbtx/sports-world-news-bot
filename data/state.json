@@ -341,21 +341,7 @@
   ],
   "launch_initialized": true,
   "launch_initialized_at": "2026-12-27T18:24:37.779516+00:00",
-  "pending": [
-    {
-      "category": "sports",
-      "fingerprint": "f186d3190f0f6e0d4bbd394192602e49654503d7a3a37f9a11a1d7474d75a5c8",
-      "image_context": "",
-      "image_url": "",
-      "published_at": "2027-01-01T17:28:22.927681+00:00",
-      "score": 65,
-      "source_id": "varzesh3_news",
-      "source_name": "ورزش سه",
-      "summary": "آرتور سالس، مهاجم برزیلی ماملودی سانداونز، که پیش از کریسمس در جریان تمرین تیمش از ناحیه سر به شدت مصدوم شده بود در ۲۴ سالگی درگذشت.",
-      "title": "درگذشت تلخ فینالیست 24 ساله جام بین‌قاره‌ای",
-      "url": "https://varzesh3.ir/news/2456260/درگذشت-تلخ-فینالیست-24-ساله-جام-بین-قاره-ای"
-    }
-  ],
+  "pending": [],
   "published_fingerprints": [
     "2abd87c7941a74a03d458161be434c5e30ebfcd29f36d1166fa12fc0755e5e29",
     "8b6701e3dfbce565777b0066769e784ab4ca67c9395329374cd8f26d2e3c3f0c",
@@ -909,7 +895,9 @@
     "0860afa21b1adcf63f7c3c076d4dcfb15f317eb1886fed3e299379b852cd7d9c",
     "959048fed846badd215cefcb14b0211385e374109c7b273a98a4065ea9326d9d",
     "e8cf5f77a05a1c7be4822a15a8b76135e00353936ee244cae84ac0351b8a1a8e",
-    "e2f7a31e2443f28178cdf635ba40c66fcc2489a99c9c22058aa851d0d549b337"
+    "e2f7a31e2443f28178cdf635ba40c66fcc2489a99c9c22058aa851d0d549b337",
+    "f186d3190f0f6e0d4bbd394192602e49654503d7a3a37f9a11a1d7474d75a5c8",
+    "e77884951018e0c95cb92394338a71764d7f0539c8c73bac01178790f85d32dc"
   ],
   "published_stories": [
     {
@@ -3676,6 +3664,16 @@
       "published_at": "2027-01-01T13:44:00+00:00",
       "title": "صعود یک‌پله‌ای ایران در رنکینگ جهانی",
       "url": "https://khabarvarzeshi.com/news/568332/%D8%B5%D8%B9%D9%88%D8%AF-%DB%8C%DA%A9-%D9%BE%D9%84%D9%87-%D8%A7%DB%8C-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D8%AF%D8%B1-%D8%B1%D9%86%DA%A9%DB%8C%D9%86%DA%AF-%D8%AC%D9%87%D8%A7%D9%86%DB%8C"
+    },
+    {
+      "published_at": "2027-01-01T17:28:22.927681+00:00",
+      "title": "درگذشت تلخ فینالیست 24 ساله جام بین‌قاره‌ای",
+      "url": "https://varzesh3.ir/news/2456260/درگذشت-تلخ-فینالیست-24-ساله-جام-بین-قاره-ای"
+    },
+    {
+      "published_at": "2027-01-01T21:53:34.856300+00:00",
+      "title": "پوستکوگلو: من مقصر شکست النصر در دربی هستم!",
+      "url": "https://varzesh3.ir/news/2456299/پوستکوگلو-من-مقصر-شکست-النصر-در-دربی-هستم"
     }
   ],
   "published_urls": [
@@ -4231,7 +4229,9 @@
     "https://khabarvarzeshi.com/news/568322/%D8%A2%D8%AE%D8%B1%DB%8C%D9%86-%D9%88%D8%B6%D8%B9%DB%8C%D8%AA-%D9%85%D8%B5%D8%AF%D9%88%D9%85%DB%8C%D8%AA-%D9%87%D8%A7%D9%81%D8%A8%DA%A9-%D9%BE%D8%B1%D8%B3%D9%BE%D9%88%D9%84%DB%8C%D8%B3",
     "https://varzesh3.ir/news/2456173/معرفی-قهرمانان-پنج-وزن-دوم-کشتی-آزاد-ایران",
     "https://khabarvarzeshi.com/news/568356/%D8%AF%D8%B1%DA%AF%D8%B0%D8%B4%D8%AA-%D8%A2%D8%B1%D8%AA%D9%88%D8%B1-%D8%B3%D8%A7%D9%84%D8%B3-%D9%BE%D8%B3-%D8%A7%D8%B2-%D9%85%D8%B5%D8%AF%D9%88%D9%85%DB%8C%D8%AA-%D8%AF%D8%B1-%D8%AA%D9%85%D8%B1%DB%8C%D9%86",
-    "https://khabarvarzeshi.com/news/568332/%D8%B5%D8%B9%D9%88%D8%AF-%DB%8C%DA%A9-%D9%BE%D9%84%D9%87-%D8%A7%DB%8C-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D8%AF%D8%B1-%D8%B1%D9%86%DA%A9%DB%8C%D9%86%DA%AF-%D8%AC%D9%87%D8%A7%D9%86%DB%8C"
+    "https://khabarvarzeshi.com/news/568332/%D8%B5%D8%B9%D9%88%D8%AF-%DB%8C%DA%A9-%D9%BE%D9%84%D9%87-%D8%A7%DB%8C-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D8%AF%D8%B1-%D8%B1%D9%86%DA%A9%DB%8C%D9%86%DA%AF-%D8%AC%D9%87%D8%A7%D9%86%DB%8C",
+    "https://varzesh3.ir/news/2456260/درگذشت-تلخ-فینالیست-24-ساله-جام-بین-قاره-ای",
+    "https://varzesh3.ir/news/2456299/پوستکوگلو-من-مقصر-شکست-النصر-در-دربی-هستم"
   ],
   "send_journal": {
     "https://khabarvarzeshi.com/news/533977/%D8%AE%D8%A8%D8%B1-%D8%AF%D8%A7%D8%B1%D9%85-%DB%8C%D8%A7%D8%B1%DA%AF%DB%8C%D8%B1%DB%8C-%D8%AD%D8%AF%D8%A7%D8%AF%DB%8C-%D9%88-%D8%AA%D8%A7%D8%B1%D8%AA%D8%A7%D8%B1-%D9%BE%D8%B1%D8%B3%D9%BE%D9%88%D9%84%DB%8C%D8%B3-%D8%B1%D8%A7-%D8%A7%D8%B2-%D8%A7%DB%8C%D9%86-%D9%87%D9%85-%D8%A8%D9%87%D8%AA%D8%B1-%D9%85%DB%8C-%DA%A9%D9%86%D8%AF": {
@@ -7653,6 +7653,18 @@
       "sent_at": "2027-01-01T17:37:51.736651+00:00",
       "status": "sent",
       "telegram_message_id": 554
+    },
+    "https://varzesh3.ir/news/2456260/درگذشت-تلخ-فینالیست-24-ساله-جام-بین-قاره-ای": {
+      "fingerprint": "f186d3190f0f6e0d4bbd394192602e49654503d7a3a37f9a11a1d7474d75a5c8",
+      "sent_at": "2027-01-01T22:53:37.131534+00:00",
+      "status": "sent",
+      "telegram_message_id": 557
+    },
+    "https://varzesh3.ir/news/2456299/پوستکوگلو-من-مقصر-شکست-النصر-در-دربی-هستم": {
+      "fingerprint": "e77884951018e0c95cb92394338a71764d7f0539c8c73bac01178790f85d32dc",
+      "sent_at": "2027-01-01T22:53:38.872549+00:00",
+      "status": "sent",
+      "telegram_message_id": 558
     }
   },
   "uncertain": [
