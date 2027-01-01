@@ -56,14 +56,14 @@ class TelegramTemplateBoundaryTests(unittest.TestCase):
             )
 
     def test_send_message_blocks_invalid_template_before_network(self):
-        publisher = TelegramPublisher("token", "@channel")
+        publisher = TelegramPublisher("token", "@donyaye_varzesh24")
         with patch("sports_world.telegram.httpx.AsyncClient") as client:
             with self.assertRaises(ValueError):
                 asyncio.run(publisher.send_message("🔔 تیتر قدیمی"))
             client.assert_not_called()
 
     def test_send_photo_blocks_invalid_template_before_network(self):
-        publisher = TelegramPublisher("token", "@channel")
+        publisher = TelegramPublisher("token", "@donyaye_varzesh24")
         with patch("sports_world.telegram.httpx.AsyncClient") as client:
             with self.assertRaises(ValueError):
                 asyncio.run(publisher.send_photo(b"image", "🔔 تیتر قدیمی"))
