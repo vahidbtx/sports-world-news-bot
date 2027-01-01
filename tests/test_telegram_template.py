@@ -6,9 +6,9 @@ from sports_world.telegram import TelegramPublisher, validate_post_template
 
 
 VALID_POST = (
-    "<blockquote><b>🔴 تیتر خبر</b></blockquote>\\n\\n"
-    "🔹 پاراگراف اول خبر.\\n\\n"
-    "🔹 پاراگراف دوم خبر.\\n\\n"
+    "<blockquote><b>🔴 تیتر خبر</b></blockquote>\n\n"
+    "🔹 پاراگراف اول خبر.\n\n"
+    "🔹 پاراگراف دوم خبر.\n\n"
     "⚽ دنیای ورزش | @donyaye_varzesh24"
 )
 
@@ -20,14 +20,14 @@ class TelegramTemplateBoundaryTests(unittest.TestCase):
     def test_rejects_legacy_title_layout(self):
         with self.assertRaises(ValueError):
             validate_post_template(
-                "🔔 تیتر خبر\\n\\n🔹 متن خبر\\n\\n"
+                "🔔 تیتر خبر\n\n🔹 متن خبر\n\n"
                 "⚽ دنیای ورزش | @donyaye_varzesh24"
             )
 
     def test_rejects_title_without_native_bold_blockquote(self):
         with self.assertRaises(ValueError):
             validate_post_template(
-                "<blockquote>🔴 تیتر خبر</blockquote>\\n\\n🔹 متن خبر\\n\\n"
+                "<blockquote>🔴 تیتر خبر</blockquote>\n\n🔹 متن خبر\n\n"
                 "⚽ دنیای ورزش | @donyaye_varzesh24"
             )
 
@@ -43,15 +43,15 @@ class TelegramTemplateBoundaryTests(unittest.TestCase):
     def test_rejects_body_without_paragraph_marker(self):
         with self.assertRaises(ValueError):
             validate_post_template(
-                "<blockquote><b>🔴 تیتر خبر</b></blockquote>\\n\\n"
-                "متن خبر\\n\\n⚽ دنیای ورزش | @donyaye_varzesh24"
+                "<blockquote><b>🔴 تیتر خبر</b></blockquote>\n\n"
+                "متن خبر\n\n⚽ دنیای ورزش | @donyaye_varzesh24"
             )
 
     def test_rejects_repeated_headline(self):
         with self.assertRaises(ValueError):
             validate_post_template(
-                "<blockquote><b>🔴 تیتر خبر</b></blockquote>\\n\\n"
-                "🔹 تیتر خبر و ادامه توضیحات\\n\\n"
+                "<blockquote><b>🔴 تیتر خبر</b></blockquote>\n\n"
+                "🔹 تیتر خبر و ادامه توضیحات\n\n"
                 "⚽ دنیای ورزش | @donyaye_varzesh24"
             )
 
