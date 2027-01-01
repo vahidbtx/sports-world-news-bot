@@ -18,6 +18,8 @@ def validate_post_template(text: str) -> str:
     if not match or not match.group(1).strip():
         raise ValueError("Title must be bold inside a native Telegram Blockquote and start with 🔴.")
     title = match.group(1).strip()
+    if "\n" in title:
+        raise ValueError("Post title must remain on a single line.")
     if title.startswith(("«", "“", '"', "'")) or title.endswith(("»", "”", '"', "'")):
         raise ValueError("Title must not be wrapped in textual quotation marks.")
     if parts[-1] != APPROVED_FOOTER:
