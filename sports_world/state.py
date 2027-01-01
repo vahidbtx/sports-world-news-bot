@@ -23,6 +23,7 @@ class StateStore:
                 "published_stories": [],
                 "pending": [],
                 "held_for_launch": [],
+                "uncertain": [],
                 "launch_initialized": False,
                 "send_journal": {},
             }
@@ -33,6 +34,7 @@ class StateStore:
             ("published_stories", []),
             ("pending", []),
             ("held_for_launch", []),
+            ("uncertain", []),
             ("launch_initialized", False),
             ("send_journal", {}),
         ):
@@ -89,7 +91,28 @@ class StateStore:
         self.save(state)
 
     def mark_uncertain(self, state: dict[str, Any], url: str, reason: str) -> None:
+        """Move ambiguous sends out of the publish queue into a no-retry quarantine."""
         previous = state["send_journal"].get(url, {})
+        record = next(
+            (
+                item for item in state["pending"]
+                if isinstance(item, dict) and item.get("url") == url
+            ),
+            None,
+        )
+        quarantine = state.setdefault("uncertain", [])
+        if record is not None and not any(
+            isinstance(item, dict) and item.get("url") == url for item in quarantine
+        ):
+            quarantine.append({
+                **record,
+                "quarantined_at": datetime.now(timezone.utc).isoformat(),
+                "quarantine_reason": reason[:300],
+            })
+        state["pending"] = [
+            item for item in state["pending"]
+            if not isinstance(item, dict) or item.get("url") != url
+        ]
         state["send_journal"][url] = {
             **previous,
             "status": "uncertain",

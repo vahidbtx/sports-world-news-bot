@@ -22,6 +22,20 @@ def test_persian_post_uses_bold_quoted_newspaper_title_and_channel_signature():
     assert "🔔 دنیای ورزش" not in rendered
 
 
+def test_title_has_no_textual_quote_marks_around_the_blockquote():
+    article = Article(
+        "«عنوان خبر»",
+        "https://example.com/news",
+        "src",
+        datetime.now(timezone.utc),
+        summary="شرح خبر",
+    )
+
+    rendered = format_post(article)
+
+    assert rendered.startswith("<blockquote><b>🔴 عنوان خبر</b></blockquote>")
+
+
 def test_post_does_not_expose_source_url_or_source_name():
     article = Article(
         "عنوان خبر",

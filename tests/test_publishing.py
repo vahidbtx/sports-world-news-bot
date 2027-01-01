@@ -144,10 +144,31 @@ def test_ambiguous_send_failure_is_quarantined_and_never_retried(tmp_path):
     assert first["publish_uncertain"] == 1
     assert first["publishing"] == "stopped_after_uncertain_send"
     assert second_publisher.messages == []
-    assert second["publish_skipped"] == 1
-    assert len(saved["pending"]) == 1
+    assert second["publish_skipped"] == 0
+    assert saved["pending"] == []
+    assert len(saved["uncertain"]) == 1
+    assert saved["uncertain"][0]["url"] == article.url
     assert saved["send_journal"][article.url]["status"] == "uncertain"
     assert "network timeout" not in saved["send_journal"][article.url]["reason"]
+
+
+def test_legacy_uncertain_pending_record_is_migrated_without_retry(tmp_path):
+    now = datetime(2026, 12, 27, 18, tzinfo=timezone.utc)
+    config = tmp_path / "sources.json"
+    write_empty_config(config)
+    store = StateStore(tmp_path / "state.json")
+    article = make_article(now)
+    seed_pending(store, article, {"status": "uncertain", "reason": "legacy ambiguous result"})
+    publisher = FakePublisher()
+
+    result = run(make_settings(True), config, store, publisher, now)
+
+    saved = store.load()
+    assert publisher.messages == []
+    assert result["publish_uncertain"] == 1
+    assert saved["pending"] == []
+    assert len(saved["uncertain"]) == 1
+    assert saved["uncertain"][0]["url"] == article.url
 
 
 def test_interrupted_sending_state_is_quarantined_on_recovery(tmp_path):
@@ -163,7 +184,10 @@ def test_interrupted_sending_state_is_quarantined_on_recovery(tmp_path):
 
     assert publisher.messages == []
     assert result["publish_uncertain"] == 1
-    assert store.load()["send_journal"][article.url]["status"] == "uncertain"
+    saved = store.load()
+    assert saved["pending"] == []
+    assert len(saved["uncertain"]) == 1
+    assert saved["send_journal"][article.url]["status"] == "uncertain"
 
 
 
@@ -283,6 +307,33 @@ def test_validated_image_is_sent_with_caption_and_recorded_once(tmp_path, monkey
     assert saved["pending"] == []
     assert saved["send_journal"][article.url]["telegram_message_id"] == 654
 
+
+
+def test_semantically_unrelated_image_is_rejected_before_download(tmp_path, monkeypatch):
+    now = datetime(2026, 12, 27, 18, tzinfo=timezone.utc)
+    config = tmp_path / "sources.json"
+    write_empty_config(config)
+    store = StateStore(tmp_path / "state.json")
+    article = make_article(now)
+    article.image_url = "https://cdn.example.com/unrelated.jpg"
+    article.image_context = "تصویر آرشیوی ورزشگاه و مسابقه فوتبال"
+    seed_pending(store, article)
+    publisher = FakePublisher()
+    calls = []
+
+    async def fetch_image(url, timeout):
+        calls.append(url)
+        return b"must-not-be-downloaded"
+
+    monkeypatch.setattr("sports_world.pipeline.fetch_quality_image", fetch_image)
+
+    result = run(make_settings(True), config, store, publisher, now)
+
+    assert result["published"] == 1
+    assert result["published_text_only"] == 1
+    assert result["image_rejected_or_unavailable"] == 1
+    assert calls == []
+    assert len(publisher.messages) == 1
 
 
 def test_missing_or_low_quality_image_falls_back_to_text_post(tmp_path, monkeypatch):

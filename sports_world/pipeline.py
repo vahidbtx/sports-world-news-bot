@@ -88,8 +88,13 @@ async def _publish_pending(
             continue
         url = str(record.get("url", ""))
         journal = state["send_journal"].get(url, {})
-        if journal.get("status") == "sending":
-            store.mark_uncertain(state, url, "Previous run ended while send outcome was unknown")
+        if journal.get("status") in {"sending", "uncertain"}:
+            reason = (
+                "Previous run ended while send outcome was unknown"
+                if journal.get("status") == "sending"
+                else str(journal.get("reason", "Previous send outcome remains uncertain"))
+            )
+            store.mark_uncertain(state, url, reason)
             diagnostics["publish_uncertain"] += 1
 
     for record in list(state["pending"]):
