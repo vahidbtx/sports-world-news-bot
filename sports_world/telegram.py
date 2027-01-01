@@ -5,7 +5,8 @@ import re
 import httpx
 
  
-APPROVED_CHAT_ID = "@donyaye_varzesh24"\nAPPROVED_FOOTER = "⚽ دنیای ورزش | @donyaye_varzesh24"
+APPROVED_CHAT_ID = "@donyaye_varzesh24"
+APPROVED_FOOTER = "⚽ دنیای ورزش | @donyaye_varzesh24"
 
 
 def validate_post_template(text: str) -> str:
@@ -21,7 +22,7 @@ def validate_post_template(text: str) -> str:
         raise ValueError("Title must not be wrapped in textual quotation marks.")
     if parts[-1] != APPROVED_FOOTER:
         raise ValueError("Post must end with the approved Sports World signature.")
-    if any(not part.startswith("🔹 ") or len(part) <= 2 for part in parts[1:-1]):
+    if any("\n" in part or not part.startswith("🔹 ") or len(part) <= 2 for part in parts[1:-1]):
         raise ValueError("Every body paragraph must start with 🔹.")
     if any("<" in part or ">" in part for part in parts[1:]):
         raise ValueError("Unexpected HTML markup outside the title Blockquote.")
