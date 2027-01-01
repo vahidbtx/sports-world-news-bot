@@ -7,9 +7,9 @@ from sports_world.telegram import TelegramPublisher, validate_post_template
 
 
 VALID_POST = (
-    "<blockquote><b>🔴 تیتر خبر</b></blockquote>\\n\\n"
-    "🔹 پاراگراف اول خبر.\\n\\n"
-    "🔹 پاراگراف دوم خبر.\\n\\n"
+    "<blockquote><b>🔴 تیتر خبر</b></blockquote>\n\n"
+    "🔹 پاراگراف اول خبر.\n\n"
+    "🔹 پاراگراف دوم خبر.\n\n"
     "⚽ دنیای ورزش | @donyaye_varzesh24"
 )
 
@@ -34,8 +34,8 @@ def test_mutated_destination_is_rejected_before_network_io(monkeypatch):
 
 def test_actual_newline_between_body_paragraphs_is_required():
     malformed = VALID_POST.replace(
-        "🔹 پاراگراف اول خبر.\\n\\n🔹 پاراگراف دوم خبر.",
-        "🔹 پاراگراف اول خبر.\\n🔹 پاراگراف دوم خبر.",
+        "🔹 پاراگراف اول خبر.\n\n🔹 پاراگراف دوم خبر.",
+        "🔹 پاراگراف اول خبر.\n🔹 پاراگراف دوم خبر.",
     )
     with pytest.raises(ValueError):
         validate_post_template(malformed)
