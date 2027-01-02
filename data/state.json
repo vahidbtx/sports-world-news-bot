@@ -899,7 +899,13 @@
     "f186d3190f0f6e0d4bbd394192602e49654503d7a3a37f9a11a1d7474d75a5c8",
     "e77884951018e0c95cb92394338a71764d7f0539c8c73bac01178790f85d32dc",
     "67edcf872609c7950a79c7e417d2435ce4f953953ed6b14bedbd4e4e0c94250c",
-    "5adfc9d239377af578e75328a7d79feacd15b1bcbf162ae4ebafef7cc86e5b7c"
+    "5adfc9d239377af578e75328a7d79feacd15b1bcbf162ae4ebafef7cc86e5b7c",
+    "5a4a479be071c6d92060afa4f0774069aef407f69c63d3a03537b0b3e570f6c2",
+    "8dba155660c1335193f104d50a32b855c043d8b6286f4e24c863dd1ac4e4b8bf",
+    "9bc4b1c35d5b5221ff4991f11ccdc1176a956906468d9e283ccd93a83efe6c60",
+    "bccd59fc676557e34598fd89bc55e809b04dcf96ef5174806c57c7e416f39d58",
+    "be0aa05096fdedf9c8648c0824118707b525177a5396b6fce0fbe64d346dc003",
+    "1c69a9be6520c732236549afd033042687f062a512ea6535d5ee4705fe446b4c"
   ],
   "published_stories": [
     {
@@ -3686,6 +3692,36 @@
       "published_at": "2027-01-02T02:08:17.001022+00:00",
       "title": "دو تمدید قرارداد متوالی آرسنال با الماس 17 ساله",
       "url": "https://varzesh3.ir/news/2456191/دو-تمدید-قرارداد-متوالی-آرسنال-با-الماس-17-ساله"
+    },
+    {
+      "published_at": "2027-01-02T09:30:00+00:00",
+      "title": "فلیک بالاتر از مورینیو و لوئیس انریکه؛ پادشاه پیروزی‌های سال ۲۰۲۶",
+      "url": "https://khabarvarzeshi.com/news/568393/%D9%81%D9%84%DB%8C%DA%A9-%D8%A8%D8%A7%D9%84%D8%A7%D8%AA%D8%B1-%D8%A7%D8%B2-%D9%85%D9%88%D8%B1%DB%8C%D9%86%DB%8C%D9%88-%D9%88-%D9%84%D9%88%D8%A6%DB%8C%D8%B3-%D8%A7%D9%86%D8%B1%DB%8C%DA%A9%D9%87-%D9%BE%D8%A7%D8%AF%D8%B4%D8%A7%D9%87-%D9%BE%DB%8C%D8%B1%D9%88%D8%B2%DB%8C-%D9%87%D8%A7%DB%8C-%D8%B3%D8%A7%D9%84"
+    },
+    {
+      "published_at": "2027-01-02T09:21:15+00:00",
+      "title": "جنگ، حریف جدید استقلال و تراکتور در آسیا/ احتمال تعلیق مسابقات منطقه غرب",
+      "url": "https://khabarvarzeshi.com/news/568392/%D8%AC%D9%86%DA%AF-%D8%AD%D8%B1%DB%8C%D9%81-%D8%AC%D8%AF%DB%8C%D8%AF-%D8%A7%D8%B3%D8%AA%D9%82%D9%84%D8%A7%D9%84-%D9%88-%D8%AA%D8%B1%D8%A7%DA%A9%D8%AA%D9%88%D8%B1-%D8%AF%D8%B1-%D8%A2%D8%B3%DB%8C%D8%A7-%D8%A7%D8%AD%D8%AA%D9%85%D8%A7%D9%84-%D8%AA%D8%B9%D9%84%DB%8C%D9%82-%D9%85%D8%B3%D8%A7%D8%A8%D9%82%D8%A7%D8%AA"
+    },
+    {
+      "published_at": "2027-01-02T08:40:34+00:00",
+      "title": "انتقال سردار آزمون به استقلال در بن‌بست؛ توافق انجام شد، اما یک گره باقی مانده است!",
+      "url": "https://khabarvarzeshi.com/news/568387/%D8%A7%D9%86%D8%AA%D9%82%D8%A7%D9%84-%D8%B3%D8%B1%D8%AF%D8%A7%D8%B1-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%A8%D9%87-%D8%A7%D8%B3%D8%AA%D9%82%D9%84%D8%A7%D9%84-%D8%AF%D8%B1-%D8%A8%D9%86-%D8%A8%D8%B3%D8%AA-%D8%AA%D9%88%D8%A7%D9%81%D9%82-%D8%A7%D9%86%D8%AC%D8%A7%D9%85-%D8%B4%D8%AF-%D8%A7%D9%85%D8%A7"
+    },
+    {
+      "published_at": "2027-01-02T08:08:45+00:00",
+      "title": "بلاتکلیفی چند آبی‌پوش؛ استقلال هنوز برنامه نقل‌وانتقالاتی ندارد",
+      "url": "https://khabarvarzeshi.com/news/568388/%D8%A8%D9%84%D8%A7%D8%AA%DA%A9%D9%84%DB%8C%D9%81%DB%8C-%DA%86%D9%86%D8%AF-%D8%A2%D8%A8%DB%8C-%D9%BE%D9%88%D8%B4-%D8%A7%D8%B3%D8%AA%D9%82%D9%84%D8%A7%D9%84-%D9%87%D9%86%D9%88%D8%B2-%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D9%87-%D9%86%D9%82%D9%84-%D9%88%D8%A7%D9%86%D8%AA%D9%82%D8%A7%D9%84%D8%A7%D8%AA%DB%8C-%D9%86%D8%AF%D8%A7%D8%B1%D8%AF"
+    },
+    {
+      "published_at": "2027-01-02T07:10:00+00:00",
+      "title": "آیا پول، تراکتور را از هم پاشید؟ شایعه مسدودی حساب‌های زنوزی، فسخ ستاره‌ها و استعفای نکونام!",
+      "url": "https://khabarvarzeshi.com/news/568378/%D8%A2%DB%8C%D8%A7-%D9%BE%D9%88%D9%84-%D8%AA%D8%B1%D8%A7%DA%A9%D8%AA%D9%88%D8%B1-%D8%B1%D8%A7-%D8%A7%D8%B2-%D9%87%D9%85-%D9%BE%D8%A7%D8%B4%DB%8C%D8%AF-%D8%B4%D8%A7%DB%8C%D8%B9%D9%87-%D9%85%D8%B3%D8%AF%D9%88%D8%AF%DB%8C-%D8%AD%D8%B3%D8%A7%D8%A8-%D9%87%D8%A7%DB%8C-%D8%B2%D9%86%D9%88%D8%B2%DB%8C"
+    },
+    {
+      "published_at": "2027-01-02T05:20:00+00:00",
+      "title": "فریز شدن لیگ در نیم‌فصل؛ پرسپولیس صدرنشین می‌ماند یا مثل استقلال مدعی کسب جام قهرمانی خواهد شد؟",
+      "url": "https://khabarvarzeshi.com/news/568374/%D9%84%DB%8C%DA%AF-%D8%A8%D8%B1%D8%AA%D8%B1-%D8%AA%D8%AD%D8%AA-%D8%AA%D8%A3%D8%AB%DB%8C%D8%B1-%D8%AF%D9%88%D8%A8%D8%A7%D8%B1%D9%87-%D8%AC%D9%86%DA%AF"
     }
   ],
   "published_urls": [
@@ -4245,7 +4281,13 @@
     "https://varzesh3.ir/news/2456260/درگذشت-تلخ-فینالیست-24-ساله-جام-بین-قاره-ای",
     "https://varzesh3.ir/news/2456299/پوستکوگلو-من-مقصر-شکست-النصر-در-دربی-هستم",
     "https://varzesh3.ir/news/2456193/مورینیو-فینال-را-باخت-و-دیگر-با-باشگاه-حرف-نزد",
-    "https://varzesh3.ir/news/2456191/دو-تمدید-قرارداد-متوالی-آرسنال-با-الماس-17-ساله"
+    "https://varzesh3.ir/news/2456191/دو-تمدید-قرارداد-متوالی-آرسنال-با-الماس-17-ساله",
+    "https://khabarvarzeshi.com/news/568393/%D9%81%D9%84%DB%8C%DA%A9-%D8%A8%D8%A7%D9%84%D8%A7%D8%AA%D8%B1-%D8%A7%D8%B2-%D9%85%D9%88%D8%B1%DB%8C%D9%86%DB%8C%D9%88-%D9%88-%D9%84%D9%88%D8%A6%DB%8C%D8%B3-%D8%A7%D9%86%D8%B1%DB%8C%DA%A9%D9%87-%D9%BE%D8%A7%D8%AF%D8%B4%D8%A7%D9%87-%D9%BE%DB%8C%D8%B1%D9%88%D8%B2%DB%8C-%D9%87%D8%A7%DB%8C-%D8%B3%D8%A7%D9%84",
+    "https://khabarvarzeshi.com/news/568392/%D8%AC%D9%86%DA%AF-%D8%AD%D8%B1%DB%8C%D9%81-%D8%AC%D8%AF%DB%8C%D8%AF-%D8%A7%D8%B3%D8%AA%D9%82%D9%84%D8%A7%D9%84-%D9%88-%D8%AA%D8%B1%D8%A7%DA%A9%D8%AA%D9%88%D8%B1-%D8%AF%D8%B1-%D8%A2%D8%B3%DB%8C%D8%A7-%D8%A7%D8%AD%D8%AA%D9%85%D8%A7%D9%84-%D8%AA%D8%B9%D9%84%DB%8C%D9%82-%D9%85%D8%B3%D8%A7%D8%A8%D9%82%D8%A7%D8%AA",
+    "https://khabarvarzeshi.com/news/568387/%D8%A7%D9%86%D8%AA%D9%82%D8%A7%D9%84-%D8%B3%D8%B1%D8%AF%D8%A7%D8%B1-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%A8%D9%87-%D8%A7%D8%B3%D8%AA%D9%82%D9%84%D8%A7%D9%84-%D8%AF%D8%B1-%D8%A8%D9%86-%D8%A8%D8%B3%D8%AA-%D8%AA%D9%88%D8%A7%D9%81%D9%82-%D8%A7%D9%86%D8%AC%D8%A7%D9%85-%D8%B4%D8%AF-%D8%A7%D9%85%D8%A7",
+    "https://khabarvarzeshi.com/news/568388/%D8%A8%D9%84%D8%A7%D8%AA%DA%A9%D9%84%DB%8C%D9%81%DB%8C-%DA%86%D9%86%D8%AF-%D8%A2%D8%A8%DB%8C-%D9%BE%D9%88%D8%B4-%D8%A7%D8%B3%D8%AA%D9%82%D9%84%D8%A7%D9%84-%D9%87%D9%86%D9%88%D8%B2-%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D9%87-%D9%86%D9%82%D9%84-%D9%88%D8%A7%D9%86%D8%AA%D9%82%D8%A7%D9%84%D8%A7%D8%AA%DB%8C-%D9%86%D8%AF%D8%A7%D8%B1%D8%AF",
+    "https://khabarvarzeshi.com/news/568378/%D8%A2%DB%8C%D8%A7-%D9%BE%D9%88%D9%84-%D8%AA%D8%B1%D8%A7%DA%A9%D8%AA%D9%88%D8%B1-%D8%B1%D8%A7-%D8%A7%D8%B2-%D9%87%D9%85-%D9%BE%D8%A7%D8%B4%DB%8C%D8%AF-%D8%B4%D8%A7%DB%8C%D8%B9%D9%87-%D9%85%D8%B3%D8%AF%D9%88%D8%AF%DB%8C-%D8%AD%D8%B3%D8%A7%D8%A8-%D9%87%D8%A7%DB%8C-%D8%B2%D9%86%D9%88%D8%B2%DB%8C",
+    "https://khabarvarzeshi.com/news/568374/%D9%84%DB%8C%DA%AF-%D8%A8%D8%B1%D8%AA%D8%B1-%D8%AA%D8%AD%D8%AA-%D8%AA%D8%A3%D8%AB%DB%8C%D8%B1-%D8%AF%D9%88%D8%A8%D8%A7%D8%B1%D9%87-%D8%AC%D9%86%DA%AF"
   ],
   "send_journal": {
     "https://khabarvarzeshi.com/news/533977/%D8%AE%D8%A8%D8%B1-%D8%AF%D8%A7%D8%B1%D9%85-%DB%8C%D8%A7%D8%B1%DA%AF%DB%8C%D8%B1%DB%8C-%D8%AD%D8%AF%D8%A7%D8%AF%DB%8C-%D9%88-%D8%AA%D8%A7%D8%B1%D8%AA%D8%A7%D8%B1-%D9%BE%D8%B1%D8%B3%D9%BE%D9%88%D9%84%DB%8C%D8%B3-%D8%B1%D8%A7-%D8%A7%D8%B2-%D8%A7%DB%8C%D9%86-%D9%87%D9%85-%D8%A8%D9%87%D8%AA%D8%B1-%D9%85%DB%8C-%DA%A9%D9%86%D8%AF": {
@@ -6077,6 +6119,42 @@
       "sent_at": "2027-01-01T17:37:53.276842+00:00",
       "status": "sent",
       "telegram_message_id": 555
+    },
+    "https://khabarvarzeshi.com/news/568374/%D9%84%DB%8C%DA%AF-%D8%A8%D8%B1%D8%AA%D8%B1-%D8%AA%D8%AD%D8%AA-%D8%AA%D8%A3%D8%AB%DB%8C%D8%B1-%D8%AF%D9%88%D8%A8%D8%A7%D8%B1%D9%87-%D8%AC%D9%86%DA%AF": {
+      "fingerprint": "1c69a9be6520c732236549afd033042687f062a512ea6535d5ee4705fe446b4c",
+      "sent_at": "2027-01-02T10:22:42.806961+00:00",
+      "status": "sent",
+      "telegram_message_id": 566
+    },
+    "https://khabarvarzeshi.com/news/568378/%D8%A2%DB%8C%D8%A7-%D9%BE%D9%88%D9%84-%D8%AA%D8%B1%D8%A7%DA%A9%D8%AA%D9%88%D8%B1-%D8%B1%D8%A7-%D8%A7%D8%B2-%D9%87%D9%85-%D9%BE%D8%A7%D8%B4%DB%8C%D8%AF-%D8%B4%D8%A7%DB%8C%D8%B9%D9%87-%D9%85%D8%B3%D8%AF%D9%88%D8%AF%DB%8C-%D8%AD%D8%B3%D8%A7%D8%A8-%D9%87%D8%A7%DB%8C-%D8%B2%D9%86%D9%88%D8%B2%DB%8C": {
+      "fingerprint": "be0aa05096fdedf9c8648c0824118707b525177a5396b6fce0fbe64d346dc003",
+      "sent_at": "2027-01-02T10:22:41.223693+00:00",
+      "status": "sent",
+      "telegram_message_id": 565
+    },
+    "https://khabarvarzeshi.com/news/568387/%D8%A7%D9%86%D8%AA%D9%82%D8%A7%D9%84-%D8%B3%D8%B1%D8%AF%D8%A7%D8%B1-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%A8%D9%87-%D8%A7%D8%B3%D8%AA%D9%82%D9%84%D8%A7%D9%84-%D8%AF%D8%B1-%D8%A8%D9%86-%D8%A8%D8%B3%D8%AA-%D8%AA%D9%88%D8%A7%D9%81%D9%82-%D8%A7%D9%86%D8%AC%D8%A7%D9%85-%D8%B4%D8%AF-%D8%A7%D9%85%D8%A7": {
+      "fingerprint": "9bc4b1c35d5b5221ff4991f11ccdc1176a956906468d9e283ccd93a83efe6c60",
+      "sent_at": "2027-01-02T10:22:38.074548+00:00",
+      "status": "sent",
+      "telegram_message_id": 563
+    },
+    "https://khabarvarzeshi.com/news/568388/%D8%A8%D9%84%D8%A7%D8%AA%DA%A9%D9%84%DB%8C%D9%81%DB%8C-%DA%86%D9%86%D8%AF-%D8%A2%D8%A8%DB%8C-%D9%BE%D9%88%D8%B4-%D8%A7%D8%B3%D8%AA%D9%82%D9%84%D8%A7%D9%84-%D9%87%D9%86%D9%88%D8%B2-%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D9%87-%D9%86%D9%82%D9%84-%D9%88%D8%A7%D9%86%D8%AA%D9%82%D8%A7%D9%84%D8%A7%D8%AA%DB%8C-%D9%86%D8%AF%D8%A7%D8%B1%D8%AF": {
+      "fingerprint": "bccd59fc676557e34598fd89bc55e809b04dcf96ef5174806c57c7e416f39d58",
+      "sent_at": "2027-01-02T10:22:39.645949+00:00",
+      "status": "sent",
+      "telegram_message_id": 564
+    },
+    "https://khabarvarzeshi.com/news/568392/%D8%AC%D9%86%DA%AF-%D8%AD%D8%B1%DB%8C%D9%81-%D8%AC%D8%AF%DB%8C%D8%AF-%D8%A7%D8%B3%D8%AA%D9%82%D9%84%D8%A7%D9%84-%D9%88-%D8%AA%D8%B1%D8%A7%DA%A9%D8%AA%D9%88%D8%B1-%D8%AF%D8%B1-%D8%A2%D8%B3%DB%8C%D8%A7-%D8%A7%D8%AD%D8%AA%D9%85%D8%A7%D9%84-%D8%AA%D8%B9%D9%84%DB%8C%D9%82-%D9%85%D8%B3%D8%A7%D8%A8%D9%82%D8%A7%D8%AA": {
+      "fingerprint": "8dba155660c1335193f104d50a32b855c043d8b6286f4e24c863dd1ac4e4b8bf",
+      "sent_at": "2027-01-02T10:22:36.514894+00:00",
+      "status": "sent",
+      "telegram_message_id": 562
+    },
+    "https://khabarvarzeshi.com/news/568393/%D9%81%D9%84%DB%8C%DA%A9-%D8%A8%D8%A7%D9%84%D8%A7%D8%AA%D8%B1-%D8%A7%D8%B2-%D9%85%D9%88%D8%B1%DB%8C%D9%86%DB%8C%D9%88-%D9%88-%D9%84%D9%88%D8%A6%DB%8C%D8%B3-%D8%A7%D9%86%D8%B1%DB%8C%DA%A9%D9%87-%D9%BE%D8%A7%D8%AF%D8%B4%D8%A7%D9%87-%D9%BE%DB%8C%D8%B1%D9%88%D8%B2%DB%8C-%D9%87%D8%A7%DB%8C-%D8%B3%D8%A7%D9%84": {
+      "fingerprint": "5a4a479be071c6d92060afa4f0774069aef407f69c63d3a03537b0b3e570f6c2",
+      "sent_at": "2027-01-02T10:22:34.952408+00:00",
+      "status": "sent",
+      "telegram_message_id": 561
     },
     "https://varzesh3.ir/news/2454926/افشین-قطبی-و-عجیب-ترین-تکرار-تقویم-تیم-ملی": {
       "fingerprint": "de9610b387efd8dd48d753dea82c873d601ad496093d393b3226fd99408c6b91",
